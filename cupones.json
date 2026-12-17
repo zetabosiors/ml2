@@ -1,5 +1,64 @@
 [
   {
+    "id": "1797540334242-f70yio",
+    "savedAt": 1797540334242,
+    "platform": "mp",
+    "priceMode": "auto",
+    "customPercent": 10,
+    "t1": {
+      "text": "LLEGANDO",
+      "size": 158,
+      "x": 482,
+      "y": 203
+    },
+    "t2": {
+      "curr": "$",
+      "currHidden": false,
+      "amount": "12.000",
+      "suffix": "OFF",
+      "size": 158,
+      "x": 1272,
+      "y": 203
+    },
+    "t3": {
+      "prefix": "Compra mín de",
+      "curr": "$",
+      "currHidden": false,
+      "amount": "120.000",
+      "size": 30,
+      "x": 1265,
+      "y": 282
+    },
+    "tope": {
+      "active": false,
+      "prefix": "y tope de",
+      "curr": "$",
+      "amount": "5.000"
+    },
+    "link": {
+      "category": "https://meli.la/1JFGjTM",
+      "customUrl": ""
+    },
+    "story": {
+      "st1Font": "Roboto",
+      "st1Size": 160,
+      "st1Y": 860,
+      "blockFont": "Roboto",
+      "blockX": 540,
+      "blockY": 960,
+      "gap": 78,
+      "st2Size": 77,
+      "st3Size": 44,
+      "showMinPurchase": false,
+      "cropY": 621
+    },
+    "formatted": {
+      "rawCode": "LLEGANDO",
+      "discountText": "$12.000 OFF",
+      "minPurchaseText": "Compra mín de $ 120.000"
+    }
+  },
+  {
     "id": "1797509947137-2m4w5n",
     "savedAt": 1797509947137,
     "platform": "ml",
