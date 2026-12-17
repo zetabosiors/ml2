@@ -1,0 +1,2672 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ofertas Argentas</title>
+    <!-- Favicon para la pestaña del navegador -->
+    <link rel="icon" type="image/png" href="icono.png">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@600;700&family=Roboto:wght@500;700&family=Roboto+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        bebas: ['"Bebas Neue Pro"', '"Bebas Neue"', 'sans-serif'],
+                        source: ['"Source Sans 3"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            purple: '#32287A',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Ocultar barra de scroll para inputs tipo number */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+        /* Transiciones suaves */
+        .transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 300ms; }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200 min-h-screen transition-colors duration-300">
+
+    <nav class="bg-white dark:bg-gray-800 shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center gap-1.5 sm:gap-3">
+                <!-- Logo, Título y Pestaña Cupones Guardados -->
+                <div class="flex items-center gap-2 sm:gap-4 min-w-0">
+                    <button type="button" onclick="closeSavedCouponsView()" class="flex items-center gap-1.5 sm:gap-2.5 shrink-0 text-left focus:outline-none group" title="Ir al generador">
+                        <img src="icono.png" alt="Logo Ofertas Argentas" onerror="this.src='https://placehold.co/32x32/32287A/FFFFFF?text=OA'" class="w-7 h-7 sm:w-8 sm:h-8 object-contain shrink-0">
+                        <span class="font-bold text-[13px] sm:text-xl tracking-tight whitespace-nowrap group-hover:text-brand-purple dark:group-hover:text-indigo-300 transition-colors">Ofertas Argentas</span>
+                    </button>
+
+                    <button type="button" id="nav-saved-tab" onclick="openSavedCouponsView()" class="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-xl text-[10.5px] sm:text-sm font-bold whitespace-nowrap transition-all shrink-0 border border-gray-200 dark:border-gray-600 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600" aria-controls="saved-coupons-view" aria-expanded="false">
+                        <svg class="hidden sm:block w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path></svg>
+                        <span>Cupones guardados</span>
+                        <span id="saved-count-badge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-bold bg-brand-purple text-white dark:bg-indigo-500">0</span>
+                    </button>
+                </div>
+
+                <button id="theme-toggle" class="p-1.5 sm:p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors shrink-0" title="Cambiar tema claro/oscuro">
+                    <svg id="icon-sun" class="w-5 h-5 hidden text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <svg id="icon-moon" class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- NOTIFICACIÓN FLOTANTE (TOAST) -->
+    <div id="app-toast" class="fixed top-20 right-3 sm:right-6 z-[70] pointer-events-none opacity-0 -translate-y-2 transition-all duration-200 max-w-[calc(100vw-1.5rem)] sm:max-w-sm">
+        <div id="app-toast-inner" class="px-3.5 py-2.5 rounded-xl shadow-lg border text-xs sm:text-sm font-bold flex items-center gap-2 bg-gray-900 text-white border-gray-700">
+            <span id="app-toast-text">Listo</span>
+        </div>
+    </div>
+
+    <!-- BARRA FIJA SUPERIOR: PLATAFORMA + HISTORIA IG + DESCARGAS RÁPIDAS -->
+    <div id="generator-top-bar" class="sticky top-16 z-40 bg-white/95 dark:bg-gray-900/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 shadow-sm">
+        <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 py-2">
+            <div class="flex items-center gap-1.5 sm:gap-3">
+                <!-- Selectores Plataforma + Historia IG -->
+                <div class="grid grid-cols-2 gap-1.5 sm:gap-3 flex-1 min-w-0">
+                    <!-- Selector de Plataforma -->
+                    <div class="flex items-center justify-between bg-gray-50 dark:bg-gray-800 px-2 sm:px-3 py-1.5 rounded-xl border border-gray-200 dark:border-gray-700 min-w-0">
+                        <span class="hidden md:inline text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">Plataforma</span>
+                        <label class="flex items-center justify-between md:justify-end w-full md:w-auto cursor-pointer gap-1.5">
+                            <div class="relative flex items-center shrink-0">
+                                <input type="checkbox" id="toggle-platform" class="sr-only" onchange="togglePlatform(this)">
+                                <div class="w-9 sm:w-11 h-5 bg-[#FFE600] rounded-full shadow-inner transition-colors duration-300" id="platform-track"></div>
+                                <div class="dot absolute left-0.5 top-0.5 bg-white w-4 h-4 rounded-full transition-transform transform shadow duration-300" id="platform-dot"></div>
+                            </div>
+                            <div class="text-[10px] sm:text-xs font-bold text-gray-700 dark:text-gray-200 truncate" id="platform-text">
+                                Mercado Libre
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- Llavecita: Modo Vertical Historias IG (1080x1920) -->
+                    <div class="flex items-center justify-between bg-gray-50 dark:bg-gray-800 px-2 sm:px-3 py-1.5 rounded-xl border border-gray-200 dark:border-gray-700 min-w-0">
+                        <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 truncate">Historia</span>
+                        <label class="flex items-center justify-end cursor-pointer gap-1.5 min-w-0">
+                            <div class="relative flex items-center shrink-0">
+                                <input type="checkbox" id="toggle-story-mode" class="sr-only" checked onchange="toggleStoryMode(this)">
+                                <div class="w-9 sm:w-11 h-5 bg-gradient-to-r from-pink-500 to-purple-600 rounded-full shadow-inner transition-colors duration-300" id="story-track"></div>
+                                <div class="dot absolute left-0.5 top-0.5 bg-white w-4 h-4 rounded-full transition-transform transform translate-x-4 sm:translate-x-6 shadow duration-300" id="story-dot"></div>
+                            </div>
+                            <div class="text-[10px] sm:text-xs font-bold text-gray-700 dark:text-gray-200 truncate" id="story-mode-text">
+                                On (2x)
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Switch para Barra Inferior Rápida -->
+                <div class="hidden md:flex items-center gap-2 bg-gray-50 dark:bg-gray-800 px-2.5 py-1.5 rounded-xl border border-gray-200 dark:border-gray-700 shrink-0">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">Barra Rápida</span>
+                    <label class="flex items-center cursor-pointer">
+                        <div class="relative flex items-center">
+                            <input type="checkbox" id="toggle-bottom-bar" class="sr-only" checked onchange="toggleBottomBar(this)">
+                            <div class="w-9 h-5 bg-brand-purple rounded-full shadow-inner transition-colors duration-300" id="bottom-bar-track"></div>
+                            <div class="dot absolute left-0.5 top-0.5 bg-white w-4 h-4 rounded-full transition-transform transform translate-x-4 shadow duration-300" id="bottom-bar-dot"></div>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- Botones de Descarga Cuadrados Compactos -->
+                <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+                    <button id="topDownloadBtn" onclick="triggerDownloadPost()" disabled title="Descargar Post" class="w-9 h-9 sm:w-10 sm:h-10 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl shadow-sm transition-colors flex flex-col items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        <span class="text-[8px] font-bold leading-none mt-0.5">POST</span>
+                    </button>
+
+                    <button id="topDownloadStoryBtn" onclick="triggerDownloadStory()" title="Descargar Historia IG" class="flex w-9 h-9 sm:w-10 sm:h-10 bg-gradient-to-br from-pink-600 to-purple-600 hover:from-pink-700 hover:to-purple-700 text-white rounded-xl shadow-sm transition-colors flex-col items-center justify-center">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        <span class="text-[8px] font-bold leading-none mt-0.5">IG</span>
+                    </button>
+
+                    <button id="topDownloadCropBtn" onclick="triggerDownloadStoryCrop()" title="Descargar Recorte 1080×600 (Y: 621–1220)" class="flex w-9 h-9 sm:w-10 sm:h-10 bg-amber-500 hover:bg-amber-600 text-white rounded-xl shadow-sm transition-colors flex-col items-center justify-center">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        <span class="text-[8px] font-bold leading-none mt-0.5">600</span>
+                    </button>
+
+                    <button id="topDownloadBothBtn" onclick="downloadBothImages()" title="Descargar Ambas (x2)" class="flex w-9 h-9 sm:w-10 sm:h-10 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-sm transition-colors flex-col items-center justify-center">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        <span class="text-[8px] font-bold leading-none mt-0.5">x2</span>
+                    </button>
+
+                    <button id="topSaveCouponBtn" onclick="saveCurrentCoupon(this)" title="Guardar cupón en Cupones guardados" class="hidden sm:flex w-10 h-10 bg-sky-600 hover:bg-sky-700 text-white rounded-xl shadow-sm transition-colors flex-col items-center justify-center">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path></svg>
+                        <span class="text-[7.5px] font-bold leading-none mt-0.5">GDR</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main id="generator-main" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="flex flex-col lg:flex-row gap-8 items-start">
+            
+            <!-- COLUMNA IZQUIERDA: CONTROLES -->
+            <div class="w-full lg:w-[500px] space-y-6 order-2 lg:order-1">
+                
+                <!-- CÓDIGO DEL CUPÓN -->
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700">
+                    <div class="mb-2">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">Código del Cupón</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="t1-text" value="MELIGOL" class="flex-1 min-w-0 px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-900 text-brand-purple dark:text-indigo-300 font-bebas text-3xl tracking-wider focus:ring-2 focus:ring-brand-purple outline-none transition-all">
+                            
+                            <button onclick="pasteFromClipboard('t1-text', this)" class="bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 px-3 sm:px-4 py-3 rounded-xl font-semibold transition-colors flex items-center justify-center gap-2 border border-gray-300 dark:border-gray-600 shadow-sm" title="Pegar del portapapeles">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                                <span class="hidden sm:inline text-sm">Pegar</span>
+                            </button>
+                        </div>
+                        
+                        <button onclick="togglePanel('t1-settings')" class="mt-3 text-sm text-gray-600 dark:text-gray-400 hover:text-brand-purple font-semibold flex items-center gap-1 transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            Ajustar posición y tamaño (Post)
+                        </button>
+                        
+                        <div id="t1-settings" class="hidden mt-4 p-4 bg-gray-50 dark:bg-gray-700/50 rounded-xl space-y-4 border border-gray-100 dark:border-gray-600">
+                            <div>
+                                <div class="flex justify-between text-sm mb-1"><span class="text-gray-600 dark:text-gray-300">Tamaño</span><span id="t1-size-val" class="font-mono text-xs">158</span></div>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="stepValue('t1-size', -1)" class="w-6 h-6 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-600 dark:text-gray-300 font-bold transition-colors select-none">-</button>
+                                    <input type="range" id="t1-size" min="50" max="400" value="158" class="flex-1 accent-brand-purple">
+                                    <button onclick="stepValue('t1-size', 1)" class="w-6 h-6 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-600 dark:text-gray-300 font-bold transition-colors select-none">+</button>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1"><span class="text-gray-600 dark:text-gray-300">Horiz (X)</span><span id="t1-x-val" class="font-mono text-xs">482</span></div>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="stepValue('t1-x', -1)" class="w-6 h-6 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-600 dark:text-gray-300 font-bold transition-colors select-none">-</button>
+                                    <input type="range" id="t1-x" min="0" max="2000" value="482" class="flex-1 accent-brand-purple">
+                                    <button onclick="stepValue('t1-x', 1)" class="w-6 h-6 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-600 dark:text-gray-300 font-bold transition-colors select-none">+</button>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1"><span class="text-gray-600 dark:text-gray-300">Vertical (Y)</span><span id="t1-y-val" class="font-mono text-xs">203</span></div>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="stepValue('t1-y', -1)" class="w-6 h-6 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-600 dark:text-gray-300 font-bold transition-colors select-none">-</button>
+                                    <input type="range" id="t1-y" min="0" max="1000" value="203" class="flex-1 accent-brand-purple">
+                                    <button onclick="stepValue('t1-y', 1)" class="w-6 h-6 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-600 dark:text-gray-300 font-bold transition-colors select-none">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RELACIÓN DE PRECIOS -->
+                <div class="bg-white dark:bg-[#1f2937] p-4 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700">
+                    <label class="block text-[10px] sm:text-xs font-bold uppercase tracking-wider text-brand-purple dark:text-indigo-400 mb-2">Relación de Precios</label>
+                    
+                    <div class="flex bg-gray-100 dark:bg-gray-800 rounded-xl p-1 mb-3">
+                        <label class="flex-1 text-center relative cursor-pointer">
+                            <input type="radio" name="price_mode" value="auto" class="peer sr-only" checked onchange="handlePriceModeChange()">
+                            <div class="w-full text-[10px] sm:text-xs font-medium py-2 rounded-lg text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 peer-checked:bg-white peer-checked:dark:bg-[#2d3748] peer-checked:text-brand-purple peer-checked:dark:text-indigo-400 peer-checked:shadow-sm transition-all duration-200">
+                                10% Fijo
+                            </div>
+                        </label>
+                        <label class="flex-1 text-center relative cursor-pointer">
+                            <input type="radio" name="price_mode" value="custom" class="peer sr-only" onchange="handlePriceModeChange()">
+                            <div class="w-full text-[10px] sm:text-xs font-medium py-2 rounded-lg text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 peer-checked:bg-white peer-checked:dark:bg-[#2d3748] peer-checked:text-brand-purple peer-checked:dark:text-indigo-400 peer-checked:shadow-sm transition-all duration-200">
+                                % Personalizado
+                            </div>
+                        </label>
+                        <label class="flex-1 text-center relative cursor-pointer">
+                            <input type="radio" name="price_mode" value="manual" class="peer sr-only" onchange="handlePriceModeChange()">
+                            <div class="w-full text-[10px] sm:text-xs font-medium py-2 rounded-lg text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 peer-checked:bg-white peer-checked:dark:bg-[#2d3748] peer-checked:text-brand-purple peer-checked:dark:text-indigo-400 peer-checked:shadow-sm transition-all duration-200">
+                                Libre
+                            </div>
+                        </label>
+                    </div>
+                    
+                    <div id="custom-percent-container" class="hidden mt-3 pt-3 border-t border-gray-200 dark:border-gray-700">
+                        <div class="flex justify-between items-center text-xs mb-2">
+                            <span class="text-gray-600 dark:text-gray-400">Porcentaje de la compra mínima</span>
+                            <div class="flex items-center gap-1">
+                                <input type="number" id="custom-percent-input" value="10" min="1" max="100" class="w-12 px-1 py-1 text-center font-bold text-brand-purple dark:text-indigo-400 bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded outline-none focus:ring-1 focus:ring-brand-purple transition-colors">
+                                <span class="text-brand-purple dark:text-indigo-400 font-bold">%</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="stepValue('custom-percent-slider', -1)" class="w-6 h-6 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-600 dark:text-gray-300 font-bold transition-colors select-none">-</button>
+                            <input type="range" id="custom-percent-slider" min="1" max="100" value="10" class="flex-1 accent-brand-purple">
+                            <button onclick="stepValue('custom-percent-slider', 1)" class="w-6 h-6 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-600 dark:text-gray-300 font-bold transition-colors select-none">+</button>
+                        </div>
+                        <p class="text-[10px] text-gray-500 mt-2">Ej: Si el descuento es $5.000 y eliges 20%, la compra mínima será $25.000</p>
+                    </div>
+                </div>
+
+                <!-- MONTO DESC Y COMPRA MÍNIMA -->
+                <div class="flex flex-row gap-3">
+                    
+                    <!-- Texto 2: Monto Desc. -->
+                    <div class="flex-1 min-w-0 bg-white dark:bg-[#1f2937] p-3 sm:p-5 rounded-2xl shadow-sm border-l-4 border-black dark:border-gray-500">
+                        <div class="flex items-center justify-between mb-2">
+                            <label class="block text-[10px] sm:text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 truncate">Monto Desc.</label>
+                            <button id="btn-t2-mode" onclick="toggleDiscountMode()" class="flex items-center gap-1 text-[10px] sm:text-xs text-brand-purple dark:text-indigo-400 hover:text-brand-purple/80 dark:hover:text-indigo-300 font-bold transition-colors" title="Cambiar a Porcentaje">
+                                <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+                                <span id="t2-mode-text">Cambiar a %</span>
+                            </button>
+                        </div>
+                        <div class="flex gap-1">
+                            <input type="text" id="t2-curr" value="$" class="w-4 sm:w-6 px-0 py-2 sm:py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-800 text-center text-black dark:text-white font-bebas text-lg sm:text-xl outline-none focus:ring-2 focus:ring-black transition-all">
+                            <input type="text" id="t2-amount" value="5.000" class="flex-1 min-w-0 px-1 sm:px-2 py-2 sm:py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-800 text-black dark:text-white font-bebas text-lg sm:text-3xl tracking-wider focus:ring-2 focus:ring-black outline-none transition-all text-center">
+                            <input type="text" id="t2-suffix" value="OFF" class="w-10 sm:w-12 px-0 py-2 sm:py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-800 text-center text-black dark:text-white font-bebas text-sm sm:text-lg outline-none focus:ring-2 focus:ring-black transition-all">
+                        </div>
+                        
+                        <button onclick="togglePanel('t2-settings')" class="mt-3 text-[10px] sm:text-xs text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white font-semibold flex items-center gap-1 transition-colors">
+                            <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path></svg>
+                            Posición y tamaño (Post)
+                        </button>
+                        
+                        <div id="t2-settings" class="hidden mt-3 p-2 sm:p-3 bg-gray-50 dark:bg-gray-700/50 rounded-xl space-y-3 border border-gray-100 dark:border-gray-600">
+                            <div>
+                                <div class="flex justify-between text-[10px] sm:text-xs mb-1"><span class="text-gray-600 dark:text-gray-300">Tamaño</span><span id="t2-size-val" class="font-mono text-[10px] sm:text-xs">158</span></div>
+                                <div class="flex items-center gap-1">
+                                    <button onclick="stepValue('t2-size', -1)" class="w-5 h-5 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full text-xs font-bold select-none">-</button>
+                                    <input type="range" id="t2-size" min="50" max="400" value="158" class="flex-1 accent-black dark:accent-gray-400">
+                                    <button onclick="stepValue('t2-size', 1)" class="w-5 h-5 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full text-xs font-bold select-none">+</button>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-[10px] sm:text-xs mb-1"><span class="text-gray-600 dark:text-gray-300">Horiz (X)</span><span id="t2-x-val" class="font-mono text-[10px] sm:text-xs">1272</span></div>
+                                <div class="flex items-center gap-1">
+                                    <button onclick="stepValue('t2-x', -1)" class="w-5 h-5 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full text-xs font-bold select-none">-</button>
+                                    <input type="range" id="t2-x" min="0" max="2000" value="1272" class="flex-1 accent-black dark:accent-gray-400">
+                                    <button onclick="stepValue('t2-x', 1)" class="w-5 h-5 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full text-xs font-bold select-none">+</button>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-[10px] sm:text-xs mb-1"><span class="text-gray-600 dark:text-gray-300">Vertical (Y)</span><span id="t2-y-val" class="font-mono text-[10px] sm:text-xs">203</span></div>
+                                <div class="flex items-center gap-1">
+                                    <button onclick="stepValue('t2-y', -1)" class="w-5 h-5 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full text-xs font-bold select-none">-</button>
+                                    <input type="range" id="t2-y" min="0" max="1000" value="203" class="flex-1 accent-black dark:accent-gray-400">
+                                    <button onclick="stepValue('t2-y', 1)" class="w-5 h-5 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full text-xs font-bold select-none">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Texto 3: Compra Mínima -->
+                    <div class="flex-1 min-w-0 bg-white dark:bg-[#1f2937] p-3 sm:p-5 rounded-2xl shadow-sm border-l-4 border-gray-400">
+                        <div class="flex items-center justify-between mb-2">
+                            <label class="block text-[10px] sm:text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 truncate">Compra Mínima</label>
+                            <div class="flex gap-2 items-center">
+                                <button id="btn-t3-tope" onclick="toggleTope()" class="flex items-center gap-1 text-[10px] sm:text-xs text-brand-purple dark:text-indigo-400 hover:text-brand-purple/80 dark:hover:text-indigo-300 font-bold transition-colors" title="Añadir tope de descuento">
+                                    <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                                    <span id="t3-tope-text">Añadir Tope</span>
+                                </button>
+                                <button id="btn-t3-curr" onclick="toggleCurrency('t3-curr', 'btn-t3-curr')" class="flex items-center gap-1 text-[10px] sm:text-xs text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors" title="Ocultar/Mostrar caja de moneda">
+                                    <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                                    <span>Ocultar $</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-1 sm:gap-2">
+                            <input type="text" id="t3-prefix" value="Compra mín de" class="w-full px-2 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white font-sans text-[11px] sm:text-sm focus:ring-2 focus:ring-gray-400 outline-none transition-all">
+                            <div class="flex gap-1">
+                                <input type="text" id="t3-curr" value="$" class="w-4 sm:w-6 px-0 py-2 sm:py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-800 text-center text-gray-900 dark:text-white font-sans text-[11px] sm:text-sm outline-none focus:ring-2 focus:ring-gray-400 transition-all">
+                                <input type="text" id="t3-amount" value="50.000" readonly class="flex-1 min-w-0 px-1 sm:px-2 py-2 sm:py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white font-sans font-semibold focus:ring-2 focus:ring-gray-400 outline-none transition-all opacity-80 cursor-not-allowed text-center text-[11px] sm:text-sm">
+                            </div>
+                            
+                            <div id="t3-tope-container" class="hidden flex gap-1 mt-1 border-t border-gray-200 dark:border-gray-700 pt-2">
+                                <input type="text" id="t3-tope-prefix" value="y tope de" class="w-16 sm:w-20 px-1 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-800 text-center text-gray-900 dark:text-white font-sans text-[10px] sm:text-xs outline-none focus:ring-2 focus:ring-gray-400 transition-all">
+                                <input type="text" id="t3-tope-curr" value="$" class="w-4 sm:w-6 px-0 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-800 text-center text-gray-900 dark:text-white font-sans text-[10px] sm:text-xs outline-none focus:ring-2 focus:ring-gray-400 transition-all">
+                                <input type="text" id="t3-tope-amount" value="5.000" class="flex-1 min-w-0 px-1 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-900 text-gray-900 dark:text-white font-sans font-semibold focus:ring-2 focus:ring-brand-purple outline-none transition-all text-center text-[10px] sm:text-xs">
+                            </div>
+                        </div>
+                        
+                        <button onclick="togglePanel('t3-settings')" class="mt-3 text-[10px] sm:text-xs text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white font-semibold flex items-center gap-1 transition-colors">
+                            <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path></svg>
+                            Posición y tamaño (Post)
+                        </button>
+                        
+                        <div id="t3-settings" class="hidden mt-3 p-2 sm:p-3 bg-gray-50 dark:bg-gray-700/50 rounded-xl space-y-3 border border-gray-100 dark:border-gray-600">
+                            <div>
+                                <div class="flex justify-between text-[10px] sm:text-xs mb-1"><span class="text-gray-600 dark:text-gray-300">Tamaño</span><span id="t3-size-val" class="font-mono text-[10px] sm:text-xs">30</span></div>
+                                <div class="flex items-center gap-1">
+                                    <button onclick="stepValue('t3-size', -1)" class="w-5 h-5 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full text-xs font-bold select-none">-</button>
+                                    <input type="range" id="t3-size" min="10" max="150" value="30" class="flex-1 accent-gray-600 dark:accent-gray-400">
+                                    <button onclick="stepValue('t3-size', 1)" class="w-5 h-5 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full text-xs font-bold select-none">+</button>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-[10px] sm:text-xs mb-1"><span class="text-gray-600 dark:text-gray-300">Horiz (X)</span><span id="t3-x-val" class="font-mono text-[10px] sm:text-xs">1265</span></div>
+                                <div class="flex items-center gap-1">
+                                    <button onclick="stepValue('t3-x', -1)" class="w-5 h-5 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full text-xs font-bold select-none">-</button>
+                                    <input type="range" id="t3-x" min="0" max="2000" value="1265" class="flex-1 accent-gray-600 dark:accent-gray-400">
+                                    <button onclick="stepValue('t3-x', 1)" class="w-5 h-5 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full text-xs font-bold select-none">+</button>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-[10px] sm:text-xs mb-1"><span class="text-gray-600 dark:text-gray-300">Vertical (Y)</span><span id="t3-y-val" class="font-mono text-[10px] sm:text-xs">282</span></div>
+                                <div class="flex items-center gap-1">
+                                    <button onclick="stepValue('t3-y', -1)" class="w-5 h-5 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full text-xs font-bold select-none">-</button>
+                                    <input type="range" id="t3-y" min="0" max="1000" value="282" class="flex-1 accent-gray-600 dark:accent-gray-400">
+                                    <button onclick="stepValue('t3-y', 1)" class="w-5 h-5 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full text-xs font-bold select-none">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANEL DE AJUSTES PARA HISTORIA VERTICAL (1080x1920) -->
+                <div id="story-settings-card" class="bg-white dark:bg-[#1f2937] p-4 sm:p-5 rounded-2xl shadow-sm border-l-4 border-pink-500">
+                    <button onclick="togglePanel('story-settings-panel')" class="w-full flex items-center justify-between text-xs font-bold uppercase tracking-wider text-pink-600 dark:text-pink-400">
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                            Ajustes Historia IG (1080×1920)
+                        </span>
+                        <span class="text-[11px] font-semibold underline">Mostrar / Ocultar</span>
+                    </button>
+
+                    <div id="story-settings-panel" class="hidden mt-4 space-y-4 pt-3 border-t border-gray-200 dark:border-gray-700">
+                        <!-- 1. Código entre comillas (Siempre centrado en X: 540) -->
+                        <div class="p-3 bg-gray-50 dark:bg-gray-800/60 rounded-xl space-y-2.5 border border-gray-200 dark:border-gray-700">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-bold text-gray-800 dark:text-gray-200">1. Código ("CÓDIGO")</span>
+                                <span class="text-[10px] font-mono text-gray-500">X: 540 (Centrado auto)</span>
+                            </div>
+
+                            <!-- Selector de Fuente del Código -->
+                            <div>
+                                <div class="flex justify-between items-center text-[10px] mb-1">
+                                    <span class="text-gray-600 dark:text-gray-300 font-semibold">Fuente del Código</span>
+                                </div>
+                                <select id="st1-font" onchange="drawStoryCanvas()" class="w-full px-2.5 py-1.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-xs font-medium focus:ring-2 focus:ring-brand-purple outline-none">
+                                    <option value="Roboto" selected>Roboto (Por defecto)</option>
+                                    <option value="Bebas Neue">Bebas Neue</option>
+                                    <option value="Source Sans 3">Source Sans 3</option>
+                                    <option value="Montserrat">Montserrat (Estilo Mercado Libre)</option>
+                                    <option value="Inter">Inter</option>
+                                    <option value="Poppins">Poppins</option>
+                                    <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
+                                    <option value="Oswald">Oswald</option>
+                                    <option value="Barlow Condensed">Barlow Condensed</option>
+                                    <option value="Roboto Condensed">Roboto Condensed</option>
+                                </select>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <div class="flex justify-between text-[10px] mb-1"><span>Tamaño</span><span id="st1-size-val" class="font-mono">160</span></div>
+                                    <div class="flex items-center gap-1">
+                                        <button onclick="stepValue('st1-size', -1)" class="w-5 h-5 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full text-xs font-bold select-none">-</button>
+                                        <input type="range" id="st1-size" min="40" max="350" value="160" class="flex-1 accent-brand-purple">
+                                        <button onclick="stepValue('st1-size', 1)" class="w-5 h-5 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full text-xs font-bold select-none">+</button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-[10px] mb-1"><span>Vertical (Y)</span><span id="st1-y-val" class="font-mono">860</span></div>
+                                    <div class="flex items-center gap-1">
+                                        <button onclick="stepValue('st1-y', -1)" class="w-5 h-5 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full text-xs font-bold select-none">-</button>
+                                        <input type="range" id="st1-y" min="0" max="1920" value="860" class="flex-1 accent-brand-purple">
+                                        <button onclick="stepValue('st1-y', 1)" class="w-5 h-5 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full text-xs font-bold select-none">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. Bloque Inferior: Monto Descuento + Compra Mínima opcional -->
+                        <div class="p-3 bg-gray-50 dark:bg-gray-800/60 rounded-xl space-y-3 border border-gray-200 dark:border-gray-700">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-bold text-gray-800 dark:text-gray-200">2. Bloque Descuento</span>
+                                <button id="btn-story-min" onclick="toggleStoryMinPurchase()" class="flex items-center gap-1 text-[10px] sm:text-xs bg-pink-100 dark:bg-pink-900/40 text-pink-700 dark:text-pink-300 hover:bg-pink-200 dark:hover:bg-pink-900/60 px-2.5 py-1 rounded-lg font-bold transition-colors">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                                    <span id="story-min-btn-text">Añadir Compra Mín.</span>
+                                </button>
+                            </div>
+
+                            <!-- Selector de Fuente del Bloque -->
+                            <div>
+                                <div class="flex justify-between items-center text-[10px] mb-1">
+                                    <span class="text-gray-600 dark:text-gray-300 font-semibold">Fuente (Descuento y Compra Mín.)</span>
+                                </div>
+                                <select id="st-block-font" onchange="drawStoryCanvas()" class="w-full px-2.5 py-1.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-xs font-medium focus:ring-2 focus:ring-pink-500 outline-none">
+                                    <option value="Roboto" selected>Roboto (Por defecto)</option>
+                                    <option value="Source Sans 3">Source Sans 3</option>
+                                    <option value="Montserrat">Montserrat (Estilo Mercado Libre)</option>
+                                    <option value="Inter">Inter</option>
+                                    <option value="Poppins">Poppins</option>
+                                    <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
+                                    <option value="Oswald">Oswald</option>
+                                    <option value="Barlow Condensed">Barlow Condensed</option>
+                                    <option value="Roboto Condensed">Roboto Condensed</option>
+                                    <option value="Bebas Neue">Bebas Neue</option>
+                                </select>
+                            </div>
+
+                            <!-- Posición del bloque completo (se mueven juntos) -->
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <div class="flex justify-between text-[10px] mb-1"><span>Bloque Horiz (X)</span><span id="st-block-x-val" class="font-mono">540</span></div>
+                                    <div class="flex items-center gap-1">
+                                        <button onclick="stepValue('st-block-x', -1)" class="w-5 h-5 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full text-xs font-bold select-none">-</button>
+                                        <input type="range" id="st-block-x" min="0" max="1080" value="540" class="flex-1 accent-black dark:accent-gray-400">
+                                        <button onclick="stepValue('st-block-x', 1)" class="w-5 h-5 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full text-xs font-bold select-none">+</button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-[10px] mb-1"><span>Bloque Vert (Y)</span><span id="st-block-y-val" class="font-mono">960</span></div>
+                                    <div class="flex items-center gap-1">
+                                        <button onclick="stepValue('st-block-y', -1)" class="w-5 h-5 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full text-xs font-bold select-none">-</button>
+                                        <input type="range" id="st-block-y" min="0" max="1920" value="960" class="flex-1 accent-black dark:accent-gray-400">
+                                        <button onclick="stepValue('st-block-y', 1)" class="w-5 h-5 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full text-xs font-bold select-none">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tamaños de texto del bloque -->
+                            <div class="grid grid-cols-2 gap-3 pt-2 border-t border-gray-200 dark:border-gray-700">
+                                <div>
+                                    <div class="flex justify-between text-[10px] mb-1"><span>Tam. Descuento</span><span id="st2-size-val" class="font-mono">77</span></div>
+                                    <div class="flex items-center gap-1">
+                                        <button onclick="stepValue('st2-size', -1)" class="w-5 h-5 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full text-xs font-bold select-none">-</button>
+                                        <input type="range" id="st2-size" min="30" max="250" value="77" class="flex-1 accent-black dark:accent-gray-400">
+                                        <button onclick="stepValue('st2-size', 1)" class="w-5 h-5 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full text-xs font-bold select-none">+</button>
+                                    </div>
+                                </div>
+                                <div id="st3-size-control" class="hidden">
+                                    <div class="flex justify-between text-[10px] mb-1"><span>Tam. Compra Mín.</span><span id="st3-size-val" class="font-mono">44</span></div>
+                                    <div class="flex items-center gap-1">
+                                        <button onclick="stepValue('st3-size', -1)" class="w-5 h-5 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full text-xs font-bold select-none">-</button>
+                                        <input type="range" id="st3-size" min="16" max="150" value="44" class="flex-1 accent-gray-600">
+                                        <button onclick="stepValue('st3-size', 1)" class="w-5 h-5 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full text-xs font-bold select-none">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Separación vertical entre Descuento y Compra Mínima -->
+                            <div id="st-gap-control" class="hidden pt-1">
+                                <div class="flex justify-between text-[10px] mb-1"><span>Separación entre líneas</span><span id="st-gap-val" class="font-mono">78</span></div>
+                                <div class="flex items-center gap-1">
+                                    <button onclick="stepValue('st-gap', -1)" class="w-5 h-5 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full text-xs font-bold select-none">-</button>
+                                    <input type="range" id="st-gap" min="20" max="200" value="78" class="flex-1 accent-gray-600">
+                                    <button onclick="stepValue('st-gap', 1)" class="w-5 h-5 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full text-xs font-bold select-none">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. Ajuste vertical del Recorte 1080×600 (por defecto baja 621px y toma 600px) -->
+                        <div class="p-3 bg-gray-50 dark:bg-gray-800/60 rounded-xl space-y-2 border border-gray-200 dark:border-gray-700">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-bold text-gray-800 dark:text-gray-200">3. Recorte Central (1080×600)</span>
+                                <span id="st-crop-y-val" class="text-[10px] font-mono text-gray-500">621</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <button onclick="stepValue('st-crop-y', -1)" class="w-5 h-5 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full text-xs font-bold select-none">-</button>
+                                <input type="range" id="st-crop-y" min="0" max="1320" value="621" class="flex-1 accent-amber-500">
+                                <button onclick="stepValue('st-crop-y', 1)" class="w-5 h-5 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-full text-xs font-bold select-none">+</button>
+                            </div>
+                            <p id="st-crop-y-range" class="text-[10px] text-gray-500 dark:text-gray-400">Descarta 621 px arriba · Recorta 600 px (Y: 621–1220) · Descarta 699 px abajo</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- COLUMNA DERECHA: VISTA PREVIA DUAL -->
+            <div class="w-full lg:w-[calc(100%-500px-2rem)] order-1 lg:order-2">
+                <div id="sticky-preview" class="sticky top-28 transition-all duration-300 bg-white dark:bg-[#1f2937] p-4 lg:p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700">
+                    
+                    <div class="flex justify-between items-center mb-2.5">
+                        <label class="md:hidden flex items-center cursor-pointer gap-2">
+                            <div class="relative flex items-center">
+                                <input type="checkbox" id="toggle-bottom-bar-mobile" class="sr-only" checked onchange="toggleBottomBar(this)">
+                                <div class="w-9 h-5 bg-brand-purple rounded-full shadow-inner transition-colors duration-300" id="bottom-bar-track-mobile"></div>
+                                <div class="dot absolute left-0.5 top-0.5 bg-white w-4 h-4 rounded-full transition-transform transform translate-x-4 shadow duration-300" id="bottom-bar-dot-mobile"></div>
+                            </div>
+                            <span class="text-xs font-medium text-gray-500">⚡ Barra Rápida</span>
+                        </label>
+                        <div class="hidden md:block"></div>
+
+                        <!-- Opción pequeña para mostrar/ocultar los controles de subida y descarga manual -->
+                        <button onclick="togglePanel('manual-io-controls')" class="text-[11px] font-semibold text-gray-500 hover:text-brand-purple dark:hover:text-indigo-400 flex items-center gap-1 transition-colors">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                            <span>Subir / Descarga manual</span>
+                        </button>
+                    </div>
+
+                    <!-- CONTENEDOR DE CANVASES (1 O 2 LADO A LADO AL MISMO NIVEL DE ALTURA) -->
+                    <div id="preview-grid" class="grid grid-cols-2 gap-2 sm:gap-4 mb-4 items-stretch">
+                        
+                        <!-- IMAGEN 1: HORIZONTAL / POST -->
+                        <div class="flex flex-col min-w-0">
+                            <span id="label-post-preview" class="text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1 truncate">1. Post (Horizontal)</span>
+                            <div class="flex-1 w-full bg-gray-100 dark:bg-gray-900 rounded-xl overflow-hidden shadow-inner border border-gray-200 dark:border-gray-700 flex items-center justify-center min-h-[160px] sm:min-h-[200px] p-1.5">
+                                <canvas id="couponCanvas" class="max-h-[260px] sm:max-h-[380px] w-auto max-w-full object-contain" style="display: none;"></canvas>
+                                
+                                <div id="status-message" class="text-center p-4 sm:p-8">
+                                    <svg class="w-10 h-10 mx-auto text-gray-400 mb-2 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                    <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 font-medium">Buscando plantilla base...</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- IMAGEN 2: VERTICAL / HISTORIA IG 1080x1920 -->
+                        <div id="story-preview-wrapper" class="flex flex-col min-w-0">
+                            <div class="flex items-center justify-between gap-1 mb-1">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-pink-500 truncate">2. Historia (1080×1920)</span>
+                                <label class="cursor-pointer text-[10px] font-semibold text-gray-500 hover:text-pink-500 underline shrink-0">
+                                    Fondo
+                                    <input type="file" id="storyImageLoader" class="hidden" accept="image/png, image/jpeg">
+                                </label>
+                            </div>
+                            <div class="flex-1 w-full bg-gray-100 dark:bg-gray-900 rounded-xl overflow-hidden shadow-inner border border-gray-200 dark:border-gray-700 flex items-center justify-center min-h-[160px] sm:min-h-[200px] p-1.5">
+                                <canvas id="storyCanvas" class="max-h-[260px] sm:max-h-[380px] w-auto max-w-full rounded-lg shadow-sm object-contain"></canvas>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- BOTONES DE CARGA Y DESCARGA (OCULTOS POR DEFECTO, DESPLEGABLES DESDE LA OPCIÓN SUPERIOR) -->
+                    <div id="manual-io-controls" class="hidden mb-3 pt-2 border-t border-gray-200 dark:border-gray-700">
+                        <div class="flex flex-wrap gap-2 items-stretch">
+                            <label class="cursor-pointer bg-gray-700 hover:bg-gray-800 text-white text-xs font-bold py-2 px-3 rounded-lg text-center transition-colors shadow-sm flex items-center justify-center gap-1">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                                <span>Plantilla Post</span>
+                                <input type="file" id="imageLoader" class="hidden" accept="image/png, image/jpeg">
+                            </label>
+                            
+                            <div id="image-status-container" class="relative group flex items-center justify-center bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg px-2.5 transition-colors cursor-help">
+                                <span id="image-status-icon" class="text-base">⏳</span>
+                                <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max px-2 py-1 bg-gray-900 text-white text-[10px] rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">
+                                    <span id="image-status-tooltip">Cargando...</span>
+                                    <div class="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-gray-900"></div>
+                                </div>
+                            </div>
+
+                            <!-- Descargar Imagen 1 (Post) -->
+                            <button id="downloadBtn" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-3 rounded-lg shadow-sm transition-colors flex items-center justify-center gap-1.5 text-xs sm:text-sm disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                <span id="downloadBtnText">Post</span>
+                            </button>
+
+                            <!-- Descargar Imagen 2 (Historia IG) -->
+                            <button id="downloadStoryBtn" class="flex flex-1 bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-700 hover:to-purple-700 text-white font-bold py-2 px-3 rounded-lg shadow-sm transition-colors items-center justify-center gap-1.5 text-xs sm:text-sm">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                <span>Historia</span>
+                            </button>
+
+                            <!-- Descargar Recorte Central (1080×600) -->
+                            <button id="downloadCropBtn" onclick="triggerDownloadStoryCrop()" class="flex flex-1 bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-3 rounded-lg shadow-sm transition-colors items-center justify-center gap-1.5 text-xs sm:text-sm">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                <span>Recorte 600</span>
+                            </button>
+
+                            <!-- Descargar Ambas a la vez -->
+                            <button id="downloadBothBtn" onclick="downloadBothImages()" class="flex w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-3 rounded-lg shadow-sm transition-colors items-center justify-center gap-1.5 text-xs sm:text-sm" title="Descargar las 2 imágenes por separado">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                <span>Ambas (x2)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- BOTÓN PARA GUARDAR EL CUPÓN ACTUAL EN EL HISTORIAL -->
+                    <div class="mt-2.5">
+                        <button type="button" id="saveCouponBtn" onclick="saveCurrentCoupon(this)" class="w-full bg-sky-600 hover:bg-sky-700 active:scale-[0.99] text-white font-bold py-2.5 px-3 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 text-xs sm:text-sm">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path></svg>
+                            <span>Guardar cupón</span>
+                            <span id="save-platform-pill" class="px-1.5 py-0.5 rounded text-[10px] font-extrabold leading-none bg-[#FFE600] text-[#2D3277]">ML</span>
+                        </button>
+                    </div>
+
+                    <!-- BOTONES DE COPIAR TEXTO (ICONOS SIEMPRE AL LADO DEL TEXTO) -->
+                    <div class="flex flex-row gap-1.5 sm:gap-2 items-stretch mt-2">
+                        <button onclick="copyReddit(this)" class="flex-1 bg-[#FF4500] hover:bg-[#FF5722] text-white font-bold py-2 px-1.5 sm:px-3 rounded-lg shadow-sm transition-colors flex flex-row items-center justify-center gap-1 sm:gap-2 text-[11px] sm:text-sm leading-none whitespace-nowrap">
+                            <svg class="w-3.5 h-3.5 sm:w-5 sm:h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg>
+                            <span>Reddit</span>
+                        </button>
+                        <button onclick="copyTwitter(this)" class="flex-1 bg-black hover:bg-gray-800 text-white font-bold py-2 px-1.5 sm:px-3 rounded-lg shadow-sm transition-colors flex flex-row items-center justify-center gap-1 sm:gap-2 text-[11px] sm:text-sm leading-none whitespace-nowrap">
+                            <svg class="w-3.5 h-3.5 sm:w-5 sm:h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                            <span>Twitter/X</span>
+                        </button>
+                        <button onclick="copyWhatsApp(this)" class="flex-1 bg-[#25D366] hover:bg-[#1DA851] text-white font-bold py-2 px-1.5 sm:px-3 rounded-lg shadow-sm transition-colors flex flex-row items-center justify-center gap-1 sm:gap-2 text-[11px] sm:text-sm leading-none whitespace-nowrap">
+                            <svg class="w-3.5 h-3.5 sm:w-5 sm:h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 1.835 6.368L.24 23.693l5.522-1.579A11.968 11.968 0 0 0 11.944 24c6.626 0 12.001-5.374 12.001-12S18.57 0 11.944 0zm0 20.088c-1.895 0-3.754-.509-5.385-1.474l-.386-.228-3.996 1.142 1.066-3.834-.251-.399a9.982 9.982 0 0 1-1.547-5.383c0-5.503 4.478-9.981 9.982-9.981 5.504 0 9.982 4.478 9.982 9.981 0 5.503-4.478 9.982-9.982 9.982zm5.483-7.51c-.302-.152-1.782-.88-2.059-.982-.276-.1-.477-.151-.678.151-.2.302-.778.982-.954 1.183-.176.2-.352.226-.653.075-.302-.151-1.272-.47-2.424-1.494-.897-.797-1.503-1.78-1.679-2.083-.176-.301-.019-.465.132-.616.136-.136.302-.352.453-.528.151-.176.201-.302.301-.503.1-.202.051-.377-.025-.528-.075-.152-.678-1.636-.929-2.241-.244-.589-.493-.509-.678-.518-.175-.008-.376-.008-.577-.008-.201 0-.528.075-.804.377-.276.302-1.055 1.03-1.055 2.514 0 1.483 1.08 2.915 1.231 3.117.151.201 2.126 3.245 5.152 4.548.72.31 1.282.495 1.721.634.723.23 1.381.197 1.898.119.58-.088 1.782-.729 2.033-1.434.251-.704.251-1.307.176-1.434-.076-.126-.277-.202-.578-.352z"/></svg>
+                            <span>WhatsApp</span>
+                        </button>
+                    </div>
+
+                    <!-- SECCIÓN DE SELECCIÓN DE LINK -->
+                    <div class="mt-3">
+                        <button onclick="togglePanel('link-settings')" class="text-[10px] sm:text-xs text-gray-500 hover:text-brand-purple dark:hover:text-indigo-400 font-semibold flex items-center gap-1 transition-colors">
+                            <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                            Selección Lista (Links Reddit)
+                        </button>
+                        
+                        <div id="link-settings" class="hidden mt-2 p-3 bg-gray-50 dark:bg-gray-700/50 rounded-xl space-y-3 border border-gray-100 dark:border-gray-600">
+                            <div class="flex flex-col gap-2">
+                                <label class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">Categoría del Link</label>
+                                <select id="link-category" onchange="handleLinkCategoryChange()" class="w-full px-2 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-[11px] sm:text-sm focus:ring-2 focus:ring-brand-purple outline-none">
+                                    <option value="https://meli.la/1JFGjTM" selected>Zapatillas</option>
+                                    <option value="https://meli.la/2KhfA5o">Monitores</option>
+                                    <option value="https://meli.la/1B9XEc7">General</option>
+                                    <option value="https://meli.la/17VbLTa">Power Bank</option>
+                                    <option value="https://meli.la/1LvexA8">Mascotas</option>
+                                    <option value="https://meli.la/2WPZXXD">Extra</option>
+                                    <option value="custom">Personalizado</option>
+                                </select>
+                                <input type="url" id="custom-link-input" placeholder="Ingresa tu link ej: https://meli.la/..." class="hidden w-full px-2 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-[11px] sm:text-sm focus:ring-2 focus:ring-brand-purple outline-none transition-all">
+                                
+                                <div class="flex gap-2 mt-1">
+                                    <button onclick="setGeneralLink()" class="flex-1 bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 text-gray-800 dark:text-white text-[10px] sm:text-xs font-semibold py-1.5 px-2 rounded-lg transition-colors">
+                                        Selección General
+                                    </button>
+                                    <button onclick="setRandomLink()" class="flex-1 bg-gray-200 dark:bg-gray-600 hover:bg-gray-300 dark:hover:bg-gray-500 text-gray-800 dark:text-white text-[10px] sm:text-xs font-semibold py-1.5 px-2 rounded-lg transition-colors">
+                                        Al Azar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+        </div>
+    </main>
+
+    <!-- SECCIÓN APARTE: CUPONES GUARDADOS -->
+    <section id="saved-coupons-view" class="hidden max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8">
+        <!-- Encabezado con botón Volver -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5 pb-4 border-b border-gray-200 dark:border-gray-700">
+            <div class="flex items-center gap-3 min-w-0">
+                <button type="button" id="btn-back-generator" onclick="closeSavedCouponsView()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-300 dark:border-gray-600 text-gray-800 dark:text-gray-100 text-sm font-bold shadow-sm transition-colors shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                    <span>Volver</span>
+                </button>
+                <div class="min-w-0">
+                    <h1 class="text-lg sm:text-2xl font-bold text-gray-900 dark:text-white leading-tight truncate">Cupones guardados</h1>
+                    <p id="saved-coupons-subtitle" class="text-[11px] sm:text-xs text-gray-500 dark:text-gray-400">Mostrando 0 de 0 guardados (máx. 30)</p>
+                </div>
+            </div>
+
+            <!-- Filtro rápido por plataforma + Vaciar -->
+            <div class="flex items-center justify-between sm:justify-end gap-2 flex-wrap">
+                <div class="inline-flex items-center bg-gray-200/80 dark:bg-gray-800 p-1 rounded-xl border border-gray-200 dark:border-gray-700" role="group" aria-label="Filtrar por plataforma">
+                    <button type="button" id="filter-saved-all" onclick="setSavedFilter('all')" class="px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition-colors bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm">Todos</button>
+                    <button type="button" id="filter-saved-ml" onclick="setSavedFilter('ml')" class="px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition-colors text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">Mercado Libre</button>
+                    <button type="button" id="filter-saved-mp" onclick="setSavedFilter('mp')" class="px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition-colors text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">Mercado Pago</button>
+                </div>
+                <button type="button" id="clear-saved-btn" onclick="clearAllSavedCoupons()" class="px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20 hover:bg-red-100 dark:hover:bg-red-900/40 border border-red-200 dark:border-red-800/60 transition-colors hidden">
+                    Vaciar
+                </button>
+            </div>
+        </div>
+
+        <!-- Lista agrupada por día -->
+        <div id="saved-coupons-list" class="space-y-6"></div>
+
+        <!-- Botón para ver hasta los 30 guardados (por defecto muestra los últimos 20) -->
+        <div id="saved-coupons-more-wrap" class="hidden mt-6 text-center">
+            <button type="button" id="saved-coupons-more-btn" onclick="toggleShowAllSaved()" class="px-4 py-2.5 rounded-xl bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 border border-gray-300 dark:border-gray-600 text-xs sm:text-sm font-bold text-brand-purple dark:text-indigo-300 shadow-sm transition-colors">
+                Ver todos los guardados
+            </button>
+        </div>
+
+        <p class="mt-6 text-center text-[11px] text-gray-400 dark:text-gray-500">
+            Se almacenan los datos completos de los últimos 30 cupones en este navegador. Las descargas usan la plantilla de Mercado Libre o Mercado Pago correspondiente a cada cupón.
+        </p>
+    </section>
+
+    <!-- Espaciador inferior para que la barra rápida no tape el final de la página -->
+    <div id="bottom-bar-spacer" class="h-28 sm:h-24"></div>
+
+    <!-- BARRA INFERIOR FIJA: ACCESO DIRECTO CONECTADO (ADAPTABLE AL TECLADO MÓVIL) -->
+    <div id="quick-bottom-bar" class="fixed bottom-0 left-0 right-0 z-50 bg-white/95 dark:bg-gray-900/95 backdrop-blur-md border-t border-gray-200 dark:border-gray-700 shadow-[0_-4px_20px_rgba(0,0,0,0.12)] transition-transform duration-300">
+        <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 py-2">
+            <div class="flex flex-col gap-2">
+                <!-- Fila 1: Código amplio + Pegar | Monto Descuento | Botón Compra Mínima estrecho + Minimizar -->
+                <div class="flex items-center gap-1 sm:gap-2">
+                    <!-- Izquierda: Código (más ancho) + Pegar compacto -->
+                    <div class="flex items-center gap-1 flex-[1.55] min-w-0">
+                        <input type="text" id="qb-code" value="MELIGOL" placeholder="CÓDIGO" class="w-full min-w-0 px-2 py-1.5 border border-gray-300 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-800 text-brand-purple dark:text-indigo-300 font-bebas text-xl sm:text-2xl tracking-wider focus:ring-2 focus:ring-brand-purple outline-none uppercase">
+                        <button onclick="pasteFromClipboard('qb-code', this)" class="bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 p-2 rounded-xl text-xs font-bold transition-colors shrink-0 border border-gray-300 dark:border-gray-600" title="Pegar código">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                        </button>
+                    </div>
+
+                    <!-- Centro: Monto Descuento -->
+                    <div class="flex items-center gap-0.5 flex-1 min-w-0">
+                        <span id="qb-curr-badge" class="text-xs sm:text-sm font-bold text-gray-500 dark:text-gray-400 shrink-0">$</span>
+                        <input type="text" id="qb-discount" value="5.000" placeholder="Desc." class="w-full min-w-0 px-1.5 py-1.5 border border-gray-300 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white font-bebas text-xl sm:text-2xl tracking-wider text-center focus:ring-2 focus:ring-black outline-none">
+                    </div>
+
+                    <!-- Derecha: Botón Compra Mínima estrecho + Ocultar barra -->
+                    <div class="flex items-center gap-0.5 shrink-0">
+                        <button id="qb-toggle-min-btn" onclick="toggleQuickMinPurchase()" class="bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 px-1.5 sm:px-2.5 py-2 rounded-xl text-[10px] sm:text-xs font-bold transition-colors border border-gray-300 dark:border-gray-600 flex items-center gap-0.5 shrink-0 whitespace-nowrap" title="Mostrar/Ocultar Compra Mínima en modo Libre">
+                            <svg id="qb-min-icon" class="w-3 h-3 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                            <span class="sm:hidden">Mín.</span>
+                            <span class="hidden sm:inline">Compra Mín.</span>
+                        </button>
+
+                        <button onclick="setBottomBarState(false)" class="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 rounded-xl transition-colors shrink-0" title="Ocultar barra rápida">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Fila 2 (Oculta al entrar): Compra Mínima en modo Libre -->
+                <div id="qb-min-row" class="hidden flex items-center justify-between gap-2 pt-2 border-t border-gray-200 dark:border-gray-800">
+                    <div class="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-brand-purple dark:text-indigo-400 shrink-0">
+                        <span>Compra Mínima</span>
+                        <span class="px-1.5 py-0.5 text-[10px] rounded bg-brand-purple/10 dark:bg-indigo-500/20">Modo Libre</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 flex-1 max-w-xs">
+                        <span class="text-xs font-bold text-gray-500">$</span>
+                        <input type="text" id="qb-min-amount" value="50.000" class="w-full px-2.5 py-1 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white font-sans font-bold text-sm text-center focus:ring-2 focus:ring-brand-purple outline-none">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales Post (Horizontal)
+        const canvas = document.getElementById('couponCanvas');
+        const ctx = canvas.getContext('2d');
+        let baseImage = new Image();
+        let imageLoaded = false;
+        
+        // Variables globales Historia IG (1080x1920 Vertical)
+        const storyCanvas = document.getElementById('storyCanvas');
+        const storyCtx = storyCanvas.getContext('2d');
+        storyCanvas.width = 1080;
+        storyCanvas.height = 1920;
+        let storyBaseImage = new Image();
+        let storyImageLoaded = false;
+        let isStoryMode = true;
+        let isMercadoPago = false;
+        let isBottomBarOpen = true;
+        let isQuickMinOpen = false;
+        
+        // CONSTANTES DE PLANTILLAS
+        const TEMPLATE_MELI = "Mercado Libre.png";
+        const TEMPLATE_MP = "Mercado Pago.png";
+        const STORY_TEMPLATE_MELI = "Mercado Libre Story.png";
+        const STORY_TEMPLATE_MP = "Mercado Pago Story.png";
+
+        let currentTemplate = TEMPLATE_MELI;
+        let currentStoryTemplate = STORY_TEMPLATE_MELI;
+
+        function stepValue(inputId, step) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const min = parseInt(input.min, 10);
+            const max = parseInt(input.max, 10);
+            let newVal = parseInt(input.value, 10) + step;
+            if (newVal < min) newVal = min;
+            if (newVal > max) newVal = max;
+            input.value = newVal;
+            input.dispatchEvent(new Event('input'));
+        }
+
+        function togglePanel(panelId) {
+            const panel = document.getElementById(panelId);
+            if(panel) panel.classList.toggle('hidden');
+        }
+
+        function toggleCurrency(inputId, btnId) {
+            const inputEl = document.getElementById(inputId);
+            const btnEl = document.getElementById(btnId);
+            if (!inputEl) return;
+            
+            if (inputEl.classList.contains('hidden')) {
+                inputEl.classList.remove('hidden');
+                if(btnEl) btnEl.querySelector('span').innerText = 'Ocultar $';
+            } else {
+                inputEl.classList.add('hidden');
+                if(btnEl) btnEl.querySelector('span').innerText = 'Mostrar $';
+            }
+            drawAllCanvases();
+        }
+
+        function toggleDiscountMode() {
+            const inputCurr = document.getElementById('t2-curr');
+            const inputSuffix = document.getElementById('t2-suffix');
+            const modeText = document.getElementById('t2-mode-text');
+            const qbCurrBadge = document.getElementById('qb-curr-badge');
+
+            if (!inputCurr || !inputSuffix) return;
+
+            if (inputCurr.classList.contains('hidden')) {
+                inputCurr.classList.remove('hidden');
+                inputSuffix.value = 'OFF';
+                if(modeText) modeText.innerText = 'Cambiar a %';
+                if(qbCurrBadge) qbCurrBadge.innerText = '$';
+            } else {
+                inputCurr.classList.add('hidden');
+                inputSuffix.value = '% OFF';
+                if(modeText) modeText.innerText = 'Cambiar a $';
+                if(qbCurrBadge) qbCurrBadge.innerText = '%';
+            }
+            drawAllCanvases();
+        }
+
+        // ACTIVAR / DESACTIVAR BARRA INFERIOR RÁPIDA
+        function setBottomBarState(active) {
+            isBottomBarOpen = active;
+            const bar = document.getElementById('quick-bottom-bar');
+            const spacer = document.getElementById('bottom-bar-spacer');
+
+            const trackDesk = document.getElementById('bottom-bar-track');
+            const dotDesk = document.getElementById('bottom-bar-dot');
+            const checkDesk = document.getElementById('toggle-bottom-bar');
+
+            const trackMob = document.getElementById('bottom-bar-track-mobile');
+            const dotMob = document.getElementById('bottom-bar-dot-mobile');
+            const checkMob = document.getElementById('toggle-bottom-bar-mobile');
+
+            if (checkDesk) checkDesk.checked = active;
+            if (checkMob) checkMob.checked = active;
+
+            if (active) {
+                if (bar) bar.classList.remove('translate-y-full', 'pointer-events-none');
+                if (spacer) spacer.classList.remove('hidden');
+                if (trackDesk) { trackDesk.classList.add('bg-brand-purple'); trackDesk.classList.remove('bg-gray-300', 'dark:bg-gray-600'); }
+                if (dotDesk) dotDesk.classList.add('translate-x-4');
+                if (trackMob) { trackMob.classList.add('bg-brand-purple'); trackMob.classList.remove('bg-gray-300', 'dark:bg-gray-600'); }
+                if (dotMob) dotMob.classList.add('translate-x-4');
+            } else {
+                if (bar) bar.classList.add('translate-y-full', 'pointer-events-none');
+                if (spacer) spacer.classList.add('hidden');
+                if (trackDesk) { trackDesk.classList.remove('bg-brand-purple'); trackDesk.classList.add('bg-gray-300', 'dark:bg-gray-600'); }
+                if (dotDesk) dotDesk.classList.remove('translate-x-4');
+                if (trackMob) { trackMob.classList.remove('bg-brand-purple'); trackMob.classList.add('bg-gray-300', 'dark:bg-gray-600'); }
+                if (dotMob) dotMob.classList.remove('translate-x-4');
+            }
+        }
+
+        function toggleBottomBar(checkbox) {
+            setBottomBarState(checkbox.checked);
+        }
+
+        // DESPLEGAR COMPRA MÍNIMA EN BARRA INFERIOR Y ACTIVAR RELACIÓN "LIBRE"
+        function toggleQuickMinPurchase() {
+            isQuickMinOpen = !isQuickMinOpen;
+            const minRow = document.getElementById('qb-min-row');
+            const btn = document.getElementById('qb-toggle-min-btn');
+            const icon = document.getElementById('qb-min-icon');
+            const minInput = document.getElementById('qb-min-amount');
+
+            if (isQuickMinOpen) {
+                if (minRow) minRow.classList.remove('hidden');
+                if (btn) {
+                    btn.classList.add('bg-brand-purple', 'text-white', 'border-brand-purple');
+                    btn.classList.remove('bg-gray-100', 'dark:bg-gray-800', 'text-gray-700', 'dark:text-gray-200');
+                }
+                if (icon) icon.classList.add('rotate-45');
+
+                // Activar automáticamente relación de precios en modo Libre
+                const manualRadio = document.querySelector('input[name="price_mode"][value="manual"]');
+                if (manualRadio) {
+                    manualRadio.checked = true;
+                    handlePriceModeChange();
+                }
+
+                if (minInput && inputs.t3.amount) {
+                    minInput.value = inputs.t3.amount.value;
+                    minInput.focus();
+                    minInput.select();
+                }
+            } else {
+                if (minRow) minRow.classList.add('hidden');
+                if (btn) {
+                    btn.classList.remove('bg-brand-purple', 'text-white', 'border-brand-purple');
+                    btn.classList.add('bg-gray-100', 'dark:bg-gray-800', 'text-gray-700', 'dark:text-gray-200');
+                }
+                if (icon) icon.classList.remove('rotate-45');
+            }
+        }
+
+        function syncQuickBarFromMain() {
+            const qbCode = document.getElementById('qb-code');
+            const qbDiscount = document.getElementById('qb-discount');
+            const qbMinAmount = document.getElementById('qb-min-amount');
+
+            if (qbCode && inputs.t1.text && document.activeElement !== qbCode) {
+                qbCode.value = inputs.t1.text.value;
+            }
+            if (qbDiscount && inputs.t2.amount && document.activeElement !== qbDiscount) {
+                qbDiscount.value = inputs.t2.amount.value;
+            }
+            if (qbMinAmount && inputs.t3.amount && document.activeElement !== qbMinAmount) {
+                qbMinAmount.value = inputs.t3.amount.value;
+            }
+        }
+
+        // LLAVECITA: ACTIVAR / DESACTIVAR MODO HISTORIAS IG (1080x1920)
+        function toggleStoryMode(checkbox) {
+            isStoryMode = checkbox.checked;
+            const track = document.getElementById('story-track');
+            const dot = document.getElementById('story-dot');
+            const text = document.getElementById('story-mode-text');
+
+            const previewGrid = document.getElementById('preview-grid');
+            const labelPost = document.getElementById('label-post-preview');
+            const storyWrapper = document.getElementById('story-preview-wrapper');
+            const storySettingsCard = document.getElementById('story-settings-card');
+
+            const downloadBtnText = document.getElementById('downloadBtnText');
+            const downloadStoryBtn = document.getElementById('downloadStoryBtn');
+            const downloadCropBtn = document.getElementById('downloadCropBtn');
+            const downloadBothBtn = document.getElementById('downloadBothBtn');
+
+            const topDownloadStoryBtn = document.getElementById('topDownloadStoryBtn');
+            const topDownloadCropBtn = document.getElementById('topDownloadCropBtn');
+            const topDownloadBothBtn = document.getElementById('topDownloadBothBtn');
+
+            if (isStoryMode) {
+                track.classList.remove('bg-gray-300', 'dark:bg-gray-600');
+                track.classList.add('bg-gradient-to-r', 'from-pink-500', 'to-purple-600');
+                dot.classList.add('translate-x-4', 'sm:translate-x-6');
+                text.innerText = 'On (2x)';
+
+                previewGrid.classList.remove('grid-cols-1');
+                previewGrid.classList.add('grid-cols-2');
+                labelPost.classList.remove('hidden');
+                storyWrapper.classList.remove('hidden');
+                storyWrapper.classList.add('flex');
+                storySettingsCard.classList.remove('hidden');
+
+                downloadBtnText.innerText = 'Post';
+                downloadStoryBtn.classList.remove('hidden');
+                downloadStoryBtn.classList.add('flex');
+                if (downloadCropBtn) { downloadCropBtn.classList.remove('hidden'); downloadCropBtn.classList.add('flex'); }
+                downloadBothBtn.classList.remove('hidden');
+                downloadBothBtn.classList.add('flex');
+
+                if (topDownloadStoryBtn) { topDownloadStoryBtn.classList.remove('hidden'); topDownloadStoryBtn.classList.add('flex'); }
+                if (topDownloadCropBtn) { topDownloadCropBtn.classList.remove('hidden'); topDownloadCropBtn.classList.add('flex'); }
+                if (topDownloadBothBtn) { topDownloadBothBtn.classList.remove('hidden'); topDownloadBothBtn.classList.add('flex'); }
+
+                drawStoryCanvas();
+            } else {
+                track.classList.add('bg-gray-300', 'dark:bg-gray-600');
+                track.classList.remove('bg-gradient-to-r', 'from-pink-500', 'to-purple-600');
+                dot.classList.remove('translate-x-4', 'sm:translate-x-6');
+                text.innerText = 'Off';
+
+                previewGrid.classList.remove('grid-cols-2');
+                previewGrid.classList.add('grid-cols-1');
+                labelPost.classList.add('hidden');
+                storyWrapper.classList.add('hidden');
+                storyWrapper.classList.remove('flex');
+                storySettingsCard.classList.add('hidden');
+
+                downloadBtnText.innerText = 'Descargar';
+                downloadStoryBtn.classList.add('hidden');
+                downloadStoryBtn.classList.remove('flex');
+                if (downloadCropBtn) { downloadCropBtn.classList.add('hidden'); downloadCropBtn.classList.remove('flex'); }
+                downloadBothBtn.classList.add('hidden');
+                downloadBothBtn.classList.remove('flex');
+
+                if (topDownloadStoryBtn) { topDownloadStoryBtn.classList.add('hidden'); topDownloadStoryBtn.classList.remove('flex'); }
+                if (topDownloadCropBtn) { topDownloadCropBtn.classList.add('hidden'); topDownloadCropBtn.classList.remove('flex'); }
+                if (topDownloadBothBtn) { topDownloadBothBtn.classList.add('hidden'); topDownloadBothBtn.classList.remove('flex'); }
+            }
+        }
+
+        // CAMBIAR PLATAFORMA (MERCADO LIBRE / MERCADO PAGO) EN AMBAS IMÁGENES
+        function togglePlatform(checkbox) {
+            isMercadoPago = checkbox.checked;
+            const track = document.getElementById('platform-track');
+            const dot = document.getElementById('platform-dot');
+            const text = document.getElementById('platform-text');
+
+            document.getElementById('status-message').style.display = 'block';
+            document.getElementById('status-message').innerHTML = `
+                <svg class="w-10 h-10 mx-auto text-gray-400 mb-2 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 font-medium">Cambiando plantilla...</p>
+            `;
+            canvas.style.display = 'none';
+            imageLoaded = false;
+            document.getElementById('downloadBtn').disabled = true;
+            const topBtn = document.getElementById('topDownloadBtn');
+            if (topBtn) topBtn.disabled = true;
+
+            if (isMercadoPago) {
+                track.classList.replace('bg-[#FFE600]', 'bg-[#009EE3]');
+                dot.classList.add('translate-x-4', 'sm:translate-x-6');
+                text.innerText = 'Mercado Pago';
+                currentTemplate = TEMPLATE_MP;
+                currentStoryTemplate = STORY_TEMPLATE_MP;
+            } else {
+                track.classList.replace('bg-[#009EE3]', 'bg-[#FFE600]');
+                dot.classList.remove('translate-x-4', 'sm:translate-x-6');
+                text.innerText = 'Mercado Libre';
+                currentTemplate = TEMPLATE_MELI;
+                currentStoryTemplate = STORY_TEMPLATE_MELI;
+            }
+
+            updateSavePlatformBadge();
+            baseImage.src = currentTemplate;
+            storyImageLoaded = false;
+            storyBaseImage.src = currentStoryTemplate;
+        }
+
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const iconSun = document.getElementById('icon-sun');
+        const iconMoon = document.getElementById('icon-moon');
+        
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            if (document.documentElement.classList.contains('dark')) {
+                iconMoon.classList.add('hidden');
+                iconSun.classList.remove('hidden');
+            } else {
+                iconSun.classList.add('hidden');
+                iconMoon.classList.remove('hidden');
+            }
+        }
+        if(themeToggleBtn) themeToggleBtn.addEventListener('click', toggleDarkMode);
+        if (document.documentElement.classList.contains('dark')) {
+            if(iconMoon) iconMoon.classList.add('hidden');
+            if(iconSun) iconSun.classList.remove('hidden');
+        }
+
+        const inputs = {
+            t1: { text: document.getElementById('t1-text'), size: document.getElementById('t1-size'), x: document.getElementById('t1-x'), y: document.getElementById('t1-y'), sizeVal: document.getElementById('t1-size-val'), xVal: document.getElementById('t1-x-val'), yVal: document.getElementById('t1-y-val') },
+            t2: { amount: document.getElementById('t2-amount'), suffix: document.getElementById('t2-suffix'), size: document.getElementById('t2-size'), x: document.getElementById('t2-x'), y: document.getElementById('t2-y'), sizeVal: document.getElementById('t2-size-val'), xVal: document.getElementById('t2-x-val'), yVal: document.getElementById('t2-y-val') },
+            t3: { prefix: document.getElementById('t3-prefix'), amount: document.getElementById('t3-amount'), size: document.getElementById('t3-size'), x: document.getElementById('t3-x'), y: document.getElementById('t3-y'), sizeVal: document.getElementById('t3-size-val'), xVal: document.getElementById('t3-x-val'), yVal: document.getElementById('t3-y-val') }
+        };
+
+        let showStoryMinPurchase = false;
+
+        const storyInputs = {
+            st1: { font: document.getElementById('st1-font'), size: document.getElementById('st1-size'), y: document.getElementById('st1-y'), sizeVal: document.getElementById('st1-size-val'), yVal: document.getElementById('st1-y-val') },
+            block: { font: document.getElementById('st-block-font'), x: document.getElementById('st-block-x'), y: document.getElementById('st-block-y'), gap: document.getElementById('st-gap'), xVal: document.getElementById('st-block-x-val'), yVal: document.getElementById('st-block-y-val'), gapVal: document.getElementById('st-gap-val') },
+            st2: { size: document.getElementById('st2-size'), sizeVal: document.getElementById('st2-size-val') },
+            st3: { size: document.getElementById('st3-size'), sizeVal: document.getElementById('st3-size-val') }
+        };
+
+        function toggleStoryMinPurchase() {
+            showStoryMinPurchase = !showStoryMinPurchase;
+            const btnText = document.getElementById('story-min-btn-text');
+            const sizeControl = document.getElementById('st3-size-control');
+            const gapControl = document.getElementById('st-gap-control');
+
+            if (showStoryMinPurchase) {
+                if (btnText) btnText.innerText = 'Quitar Compra Mín.';
+                if (sizeControl) sizeControl.classList.remove('hidden');
+                if (gapControl) gapControl.classList.remove('hidden');
+            } else {
+                if (btnText) btnText.innerText = 'Añadir Compra Mín.';
+                if (sizeControl) sizeControl.classList.add('hidden');
+                if (gapControl) gapControl.classList.add('hidden');
+            }
+            drawStoryCanvas();
+        }
+
+        function getSelectedPriceMode() {
+            const checkedRadio = document.querySelector('input[name="price_mode"]:checked');
+            return checkedRadio ? checkedRadio.value : 'auto';
+        }
+
+        function formatNumber(num) { return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+        function cleanNumber(str) { return parseInt(str.replace(/[^0-9]/g, ''), 10) || 0; }
+
+        function calculateMinimumPurchase() {
+            if(!inputs.t2.amount || !inputs.t3.amount) return;
+            const mode = getSelectedPriceMode();
+            const discountRaw = inputs.t2.amount.value;
+            const discountNum = cleanNumber(discountRaw);
+            
+            if(discountRaw !== "") {
+                const formatted = formatNumber(discountNum);
+                if(inputs.t2.amount.value !== formatted) inputs.t2.amount.value = formatted;
+            }
+
+            if (mode === 'manual') {
+                inputs.t3.amount.readOnly = false;
+                inputs.t3.amount.classList.remove('bg-gray-200', 'dark:bg-gray-700', 'opacity-80', 'cursor-not-allowed');
+                inputs.t3.amount.classList.add('bg-white', 'dark:bg-gray-900');
+            } else {
+                inputs.t3.amount.readOnly = true;
+                inputs.t3.amount.classList.add('bg-gray-200', 'dark:bg-gray-700', 'opacity-80', 'cursor-not-allowed');
+                inputs.t3.amount.classList.remove('bg-white', 'dark:bg-gray-900');
+                
+                let minPurchase = 0;
+                if (mode === 'auto') {
+                    minPurchase = discountNum * 10;
+                } else if (mode === 'custom') {
+                    const customInput = document.getElementById('custom-percent-input');
+                    const percent = customInput ? (parseInt(customInput.value, 10) || 10) : 10;
+                    if(percent > 0) minPurchase = Math.round((discountNum * 100) / percent);
+                }
+                inputs.t3.amount.value = formatNumber(minPurchase);
+            }
+            syncQuickBarFromMain();
+            drawAllCanvases();
+        }
+
+        function handlePriceModeChange() {
+            const mode = getSelectedPriceMode();
+            const container = document.getElementById('custom-percent-container');
+            if(container) {
+                if (mode === 'custom') container.classList.remove('hidden');
+                else container.classList.add('hidden');
+            }
+            calculateMinimumPurchase();
+        }
+
+        const safeCustomSlider = document.getElementById('custom-percent-slider');
+        const safeCustomInput = document.getElementById('custom-percent-input');
+        
+        if (safeCustomSlider && safeCustomInput) {
+            safeCustomSlider.addEventListener('input', (e) => {
+                safeCustomInput.value = e.target.value;
+                calculateMinimumPurchase();
+            });
+            safeCustomInput.addEventListener('input', (e) => {
+                if (e.target.value === '') return; 
+                let val = parseInt(e.target.value, 10);
+                if (isNaN(val) || val < 1) val = 1;
+                if (val > 100) val = 100;
+                safeCustomSlider.value = val;
+                calculateMinimumPurchase();
+            });
+        }
+
+        function toggleTope() {
+            const container = document.getElementById('t3-tope-container');
+            const btnText = document.getElementById('t3-tope-text');
+            const prefixInput = document.getElementById('t3-prefix');
+            
+            if (container && container.classList.contains('hidden')) {
+                container.classList.remove('hidden');
+                if(btnText) btnText.innerText = 'Quitar Tope';
+                if(prefixInput) prefixInput.value = 'Mín.';
+                
+                if(inputs.t3.size) { inputs.t3.size.value = 27; inputs.t3.sizeVal.innerText = '27'; }
+                if(inputs.t3.y) { inputs.t3.y.value = 284; inputs.t3.yVal.innerText = '284'; }
+            } else if (container) {
+                container.classList.add('hidden');
+                if(btnText) btnText.innerText = 'Añadir Tope';
+                if(prefixInput) prefixInput.value = 'Compra mín de';
+                
+                if(inputs.t3.size) { inputs.t3.size.value = 30; inputs.t3.sizeVal.innerText = '30'; }
+                if(inputs.t3.y) { inputs.t3.y.value = 282; inputs.t3.yVal.innerText = '282'; }
+            }
+            drawAllCanvases();
+        }
+
+        function drawAllCanvases() {
+            drawCanvas();
+            if (isStoryMode) drawStoryCanvas();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initSavedCoupons();
+            updateSavePlatformBadge();
+            drawStoryCanvas();
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => {
+                    drawAllCanvases();
+                });
+            }
+            if(inputs.t2.amount) inputs.t2.amount.addEventListener('input', calculateMinimumPurchase);
+            const t2CurrEl = document.getElementById('t2-curr');
+            if(t2CurrEl) t2CurrEl.addEventListener('input', drawAllCanvases);
+            if(inputs.t2.suffix) inputs.t2.suffix.addEventListener('input', drawAllCanvases);
+            
+            if(inputs.t3.prefix) inputs.t3.prefix.addEventListener('input', drawAllCanvases);
+            const t3CurrEl = document.getElementById('t3-curr');
+            if(t3CurrEl) t3CurrEl.addEventListener('input', drawAllCanvases);
+            
+            if(inputs.t3.amount) {
+                inputs.t3.amount.addEventListener('input', function(e) {
+                    if (getSelectedPriceMode() === 'manual') e.target.value = formatNumber(cleanNumber(e.target.value));
+                    syncQuickBarFromMain();
+                    drawAllCanvases();
+                });
+            }
+
+            // Sincronización desde la Barra Inferior Rápida -> Controles Principales
+            const qbCode = document.getElementById('qb-code');
+            const qbDiscount = document.getElementById('qb-discount');
+            const qbMinAmount = document.getElementById('qb-min-amount');
+
+            if (qbCode && inputs.t1.text) {
+                qbCode.addEventListener('input', (e) => {
+                    inputs.t1.text.value = e.target.value;
+                    drawAllCanvases();
+                });
+            }
+
+            if (qbDiscount && inputs.t2.amount) {
+                qbDiscount.addEventListener('input', (e) => {
+                    const num = cleanNumber(e.target.value);
+                    const formatted = e.target.value !== '' ? formatNumber(num) : '';
+                    e.target.value = formatted;
+                    inputs.t2.amount.value = formatted;
+                    calculateMinimumPurchase();
+                });
+            }
+
+            if (qbMinAmount && inputs.t3.amount) {
+                qbMinAmount.addEventListener('input', (e) => {
+                    const manualRadio = document.querySelector('input[name="price_mode"][value="manual"]');
+                    if (manualRadio && !manualRadio.checked) {
+                        manualRadio.checked = true;
+                        handlePriceModeChange();
+                    }
+                    const formatted = formatNumber(cleanNumber(e.target.value));
+                    e.target.value = formatted;
+                    inputs.t3.amount.value = formatted;
+                    drawAllCanvases();
+                });
+            }
+
+            const topePrefixEl = document.getElementById('t3-tope-prefix');
+            if (topePrefixEl) topePrefixEl.addEventListener('input', drawAllCanvases);
+            const topeCurrEl = document.getElementById('t3-tope-curr');
+            if (topeCurrEl) topeCurrEl.addEventListener('input', drawAllCanvases);
+            const topeAmountEl = document.getElementById('t3-tope-amount');
+            if (topeAmountEl) {
+                topeAmountEl.addEventListener('input', function(e) {
+                    e.target.value = formatNumber(cleanNumber(e.target.value));
+                    drawAllCanvases();
+                });
+            }
+
+            ['t1', 't2', 't3'].forEach(k => {
+                ['size', 'x', 'y'].forEach(prop => {
+                    if(inputs[k] && inputs[k][prop]) {
+                        inputs[k][prop].addEventListener('input', (e) => {
+                            if(inputs[k][`${prop}Val`]) inputs[k][`${prop}Val`].innerText = e.target.value;
+                            drawCanvas();
+                        });
+                    }
+                });
+                if(inputs[k] && inputs[k].text) {
+                    inputs[k].text.addEventListener('input', () => {
+                        syncQuickBarFromMain();
+                        drawAllCanvases();
+                    });
+                }
+            });
+
+            ['st1', 'block', 'st2', 'st3'].forEach(k => {
+                ['size', 'x', 'y', 'gap'].forEach(prop => {
+                    if(storyInputs[k] && storyInputs[k][prop]) {
+                        storyInputs[k][prop].addEventListener('input', (e) => {
+                            if(storyInputs[k][`${prop}Val`]) storyInputs[k][`${prop}Val`].innerText = e.target.value;
+                            drawStoryCanvas();
+                        });
+                    }
+                });
+            });
+
+            const cropSlider = document.getElementById('st-crop-y');
+            const cropVal = document.getElementById('st-crop-y-val');
+            const cropRange = document.getElementById('st-crop-y-range');
+            const topCropBtn = document.getElementById('topDownloadCropBtn');
+            if (cropSlider && cropVal) {
+                cropSlider.addEventListener('input', (e) => updateCropLabel(e.target.value));
+                updateCropLabel(cropSlider.value);
+            }
+
+            // Mantener la barra inferior fija justo encima del teclado virtual en celulares (VisualViewport API)
+            if (window.visualViewport) {
+                const syncViewportBottom = () => {
+                    const bar = document.getElementById('quick-bottom-bar');
+                    if (!bar) return;
+                    const offsetBottom = Math.max(0, window.innerHeight - (window.visualViewport.height + window.visualViewport.offsetTop));
+                    bar.style.bottom = `${offsetBottom}px`;
+                };
+                window.visualViewport.addEventListener('resize', syncViewportBottom);
+                window.visualViewport.addEventListener('scroll', syncViewportBottom);
+            }
+        });
+
+        // CARGA IMAGEN POST (HORIZONTAL)
+        function handleImageLoaded() {
+            imageLoaded = true;
+            canvas.width = baseImage.width;
+            canvas.height = baseImage.height;
+            
+            document.getElementById('status-message').style.display = 'none';
+            canvas.style.display = 'block';
+            document.getElementById('downloadBtn').disabled = false;
+            const topBtn = document.getElementById('topDownloadBtn');
+            if (topBtn) topBtn.disabled = false;
+            
+            const container = document.getElementById('image-status-container');
+            if (container) container.className = "relative group flex items-center justify-center bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg px-2.5 transition-colors cursor-help";
+            const icon = document.getElementById('image-status-icon');
+            if (icon) icon.innerHTML = "✅";
+            const tooltip = document.getElementById('image-status-tooltip');
+            if (tooltip) tooltip.innerText = "Plantilla lista";
+            
+            drawCanvas();
+        }
+
+        function handleImageError() {
+            imageLoaded = false;
+            document.getElementById('status-message').innerHTML = `
+                <svg class="w-12 h-12 mx-auto text-red-400 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                <p class="text-sm text-red-600 dark:text-red-400 font-medium">Sube manualmente tu plantilla base</p>
+            `;
+            
+            const container = document.getElementById('image-status-container');
+            if (container) container.className = "relative group flex items-center justify-center bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg px-2.5 transition-colors cursor-help";
+            const icon = document.getElementById('image-status-icon');
+            if (icon) icon.innerHTML = "⚠️";
+            const tooltip = document.getElementById('image-status-tooltip');
+            if (tooltip) tooltip.innerText = "Falta imagen base";
+        }
+
+        baseImage.onload = handleImageLoaded;
+        baseImage.onerror = handleImageError;
+        baseImage.src = currentTemplate;
+
+        // CARGA IMAGEN HISTORIA IG (1080x1920)
+        storyBaseImage.onload = function() {
+            storyImageLoaded = true;
+            if (isStoryMode) drawStoryCanvas();
+        };
+        storyBaseImage.onerror = function() {
+            storyImageLoaded = false;
+            if (isStoryMode) drawStoryCanvas();
+        };
+        storyBaseImage.src = currentStoryTemplate;
+
+        function handleFileSelect(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const pKey = isMercadoPago ? 'mp' : 'ml';
+                    manualPostSrcByPlatform[pKey] = event.target.result;
+                    baseImage.src = event.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function handleStoryFileSelect(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const pKey = isMercadoPago ? 'mp' : 'ml';
+                    manualStorySrcByPlatform[pKey] = event.target.result;
+                    storyBaseImage.src = event.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        const loader1 = document.getElementById('imageLoader');
+        const storyLoader = document.getElementById('storyImageLoader');
+        if(loader1) loader1.addEventListener('change', handleFileSelect);
+        if(storyLoader) storyLoader.addEventListener('change', handleStoryFileSelect);
+
+        // OBTENER TEXTOS FORMATEADOS COMPARTIDOS
+        function getFormattedCouponData() {
+            const rawCode = inputs.t1.text ? inputs.t1.text.value.trim().toUpperCase() : '';
+            
+            const t2CurrEl = document.getElementById('t2-curr');
+            let curr2 = (t2CurrEl && !t2CurrEl.classList.contains('hidden')) ? t2CurrEl.value.trim() : '';
+            let amt2 = inputs.t2.amount ? inputs.t2.amount.value.trim() : '';
+            let suff2 = inputs.t2.suffix ? inputs.t2.suffix.value.trim() : '';
+            let space2 = (suff2 === '' || suff2.startsWith('%') || suff2 === '%') ? '' : ' ';
+            const discountText = `${curr2}${amt2}${space2}${suff2}`;
+
+            const pref3 = inputs.t3.prefix ? inputs.t3.prefix.value.trim() : '';
+            const t3CurrEl = document.getElementById('t3-curr');
+            let curr3 = (t3CurrEl && !t3CurrEl.classList.contains('hidden')) ? t3CurrEl.value.trim() : '';
+            let amt3 = inputs.t3.amount ? inputs.t3.amount.value.trim() : '';
+            const currSpace = curr3 !== '' ? ' ' : '';
+            let minPurchaseText = `${pref3} ${curr3}${currSpace}${amt3}`;
+
+            const topeContainer = document.getElementById('t3-tope-container');
+            if (topeContainer && !topeContainer.classList.contains('hidden')) {
+                const topePref = document.getElementById('t3-tope-prefix') ? document.getElementById('t3-tope-prefix').value : '';
+                const topeCurr = document.getElementById('t3-tope-curr') ? document.getElementById('t3-tope-curr').value.trim() : '';
+                const topeAmt = document.getElementById('t3-tope-amount') ? document.getElementById('t3-tope-amount').value.trim() : '';
+                const topeSpace = topeCurr !== '' ? ' ' : '';
+                minPurchaseText += ` ${topePref} ${topeCurr}${topeSpace}${topeAmt}`;
+            }
+
+            return { rawCode, discountText, minPurchaseText };
+        }
+
+        // Helper para construir la cadena CSS de fuente en Historia
+        function buildStoryFontCSS(fontName, weight, size) {
+            if (fontName === 'Bebas Neue') {
+                return `${size}px "Bebas Neue Pro", "Bebas Neue", sans-serif`;
+            }
+            return `${weight} ${size}px "${fontName}", sans-serif`;
+        }
+
+        // Renderizador puro compartido para POST (Horizontal)
+        function renderPostToCanvas(targetCanvas, img, data) {
+            if (!targetCanvas || !img) return;
+            const targetCtx = targetCanvas.getContext('2d');
+            if (targetCanvas.width !== img.width || targetCanvas.height !== img.height) {
+                targetCanvas.width = img.width;
+                targetCanvas.height = img.height;
+            }
+            const formatted = data.formatted || formatCouponTextsFromData(data);
+
+            targetCtx.clearRect(0, 0, targetCanvas.width, targetCanvas.height);
+            targetCtx.drawImage(img, 0, 0, targetCanvas.width, targetCanvas.height);
+            targetCtx.textAlign = 'center';
+            targetCtx.textBaseline = 'middle';
+
+            // 1. Código
+            targetCtx.fillStyle = '#32287A';
+            targetCtx.font = `${data.t1.size}px "Bebas Neue Pro", "Bebas Neue", sans-serif`;
+            targetCtx.fillText(formatted.rawCode, data.t1.x, data.t1.y);
+
+            // 2. Descuento
+            targetCtx.fillStyle = '#000000';
+            targetCtx.font = `${data.t2.size}px "Bebas Neue Pro", "Bebas Neue", sans-serif`;
+            targetCtx.fillText(formatted.discountText, data.t2.x, data.t2.y);
+
+            // 3. Compra Mínima
+            targetCtx.fillStyle = '#FFFFFF';
+            targetCtx.font = `600 ${data.t3.size}px "Source Sans 3", sans-serif`;
+            targetCtx.fillText(formatted.minPurchaseText, parseInt(data.t3.x, 10), parseInt(data.t3.y, 10));
+        }
+
+        // Renderizador puro compartido para HISTORIA IG VERTICAL (1080x1920)
+        function renderStoryToCanvas(targetCanvas, img, data) {
+            if (!targetCanvas) return;
+            targetCanvas.width = 1080;
+            targetCanvas.height = 1920;
+            const targetCtx = targetCanvas.getContext('2d');
+            const formatted = data.formatted || formatCouponTextsFromData(data);
+            const st = data.story || {};
+            const isMP = data.platform === 'mp';
+
+            targetCtx.clearRect(0, 0, 1080, 1920);
+
+            if (img) {
+                targetCtx.drawImage(img, 0, 0, 1080, 1920);
+            } else {
+                // Fondo limpio de respaldo si todavía no se subió la plantilla de historia correspondiente
+                const grad = targetCtx.createLinearGradient(0, 0, 0, 1920);
+                if (isMP) {
+                    grad.addColorStop(0, '#009EE3');
+                    grad.addColorStop(1, '#0068A8');
+                } else {
+                    grad.addColorStop(0, '#FFE600');
+                    grad.addColorStop(1, '#F5D000');
+                }
+                targetCtx.fillStyle = grad;
+                targetCtx.fillRect(0, 0, 1080, 1920);
+
+                // Tarjeta central limpia de respaldo
+                targetCtx.fillStyle = '#FFFFFF';
+                targetCtx.beginPath();
+                targetCtx.roundRect(110, 680, 860, 560, 48);
+                targetCtx.fill();
+            }
+
+            targetCtx.textAlign = 'center';
+            targetCtx.textBaseline = 'middle';
+            targetCtx.fillStyle = '#000000';
+
+            // 1. Código entre comillas siempre centrado en X: 540 con fuente seleccionable
+            const quotedCode = formatted.rawCode ? `"${formatted.rawCode}"` : '""';
+            let codeFontSize = parseInt(st.st1Size, 10);
+            if (Number.isNaN(codeFontSize) || codeFontSize <= 0) codeFontSize = 160;
+            const selectedCodeFont = st.st1Font || 'Roboto';
+            targetCtx.font = buildStoryFontCSS(selectedCodeFont, 700, codeFontSize);
+
+            // Autoajuste de escala si el código es muy largo
+            const maxCodeWidth = 940;
+            const measuredWidth = targetCtx.measureText(quotedCode).width;
+            if (measuredWidth > maxCodeWidth) {
+                codeFontSize = Math.floor(codeFontSize * (maxCodeWidth / measuredWidth));
+                targetCtx.font = buildStoryFontCSS(selectedCodeFont, 700, codeFontSize);
+            }
+
+            const st1Y = parseInt(st.st1Y, 10);
+            targetCtx.fillText(quotedCode, 540, Number.isNaN(st1Y) ? 833 : st1Y);
+
+            // 2. Bloque inferior unificado en color negro con fuente seleccionable (Roboto por defecto)
+            const blockX = parseInt(st.blockX, 10);
+            const blockY = parseInt(st.blockY, 10);
+            const gap = parseInt(st.gap, 10);
+            const discountSize = parseInt(st.st2Size, 10);
+            const minSize = parseInt(st.st3Size, 10);
+            const selectedBlockFont = st.blockFont || 'Roboto';
+
+            const safeBlockX = Number.isNaN(blockX) ? 540 : blockX;
+            const safeBlockY = Number.isNaN(blockY) ? 1050 : blockY;
+            const safeGap = Number.isNaN(gap) ? 85 : gap;
+            const safeDiscountSize = Number.isNaN(discountSize) ? 90 : discountSize;
+            const safeMinSize = Number.isNaN(minSize) ? 45 : minSize;
+
+            if (st.showMinPurchase) {
+                const offset = safeGap / 2;
+                targetCtx.font = buildStoryFontCSS(selectedBlockFont, 700, safeDiscountSize);
+                targetCtx.fillText(formatted.discountText, safeBlockX, safeBlockY - offset);
+
+                targetCtx.font = buildStoryFontCSS(selectedBlockFont, 500, safeMinSize);
+                targetCtx.fillText(formatted.minPurchaseText, safeBlockX, safeBlockY + offset);
+            } else {
+                targetCtx.font = buildStoryFontCSS(selectedBlockFont, 700, safeDiscountSize);
+                targetCtx.fillText(formatted.discountText, safeBlockX, safeBlockY);
+            }
+        }
+
+        // DIBUJAR CANVAS 1: POST HORIZONTAL (vista previa en vivo)
+        function drawCanvas() {
+            if (!imageLoaded) return;
+            renderPostToCanvas(canvas, baseImage, captureCurrentCouponData());
+        }
+
+        // DIBUJAR CANVAS 2: HISTORIA IG VERTICAL (vista previa en vivo)
+        function drawStoryCanvas() {
+            renderStoryToCanvas(storyCanvas, storyImageLoaded ? storyBaseImage : null, captureCurrentCouponData());
+        }
+
+        // DESCARGA IMAGEN 1 (POST)
+        function triggerDownloadPost() {
+            if (!imageLoaded) return;
+            const codeSlug = inputs.t1.text.value.trim().toLowerCase() || 'cupon';
+            const link = document.createElement('a');
+            link.download = `cupon-${codeSlug}.jpg`;
+            link.href = canvas.toDataURL('image/jpeg', 0.90);
+            link.click();
+        }
+
+        // DESCARGA IMAGEN 2 (HISTORIA IG 1080x1920)
+        function triggerDownloadStory() {
+            drawStoryCanvas();
+            const codeSlug = inputs.t1.text.value.trim().toLowerCase() || 'cupon';
+            const link = document.createElement('a');
+            link.download = `cupon-story-${codeSlug}.jpg`;
+            link.href = storyCanvas.toDataURL('image/jpeg', 0.90);
+            link.click();
+        }
+
+        // DESCARGA RECORTE CENTRAL DE LA HISTORIA (1080×600; por defecto baja 621 px y toma 600 px)
+        function triggerDownloadStoryCrop() {
+            drawStoryCanvas();
+
+            const cropInput = document.getElementById('st-crop-y');
+            const parsedCropY = cropInput ? parseInt(cropInput.value, 10) : NaN;
+            const cropY = Number.isNaN(parsedCropY) ? 621 : parsedCropY;
+            const cropWidth = 1080;
+            const cropHeight = 600;
+            const clampedY = Math.max(0, Math.min(1920 - cropHeight, cropY));
+
+            const cropCanvas = document.createElement('canvas');
+            cropCanvas.width = cropWidth;
+            cropCanvas.height = cropHeight;
+            const cropCtx = cropCanvas.getContext('2d');
+
+            cropCtx.drawImage(
+                storyCanvas,
+                0, clampedY, cropWidth, cropHeight,
+                0, 0, cropWidth, cropHeight
+            );
+
+            const codeSlug = inputs.t1.text.value.trim().toLowerCase() || 'cupon';
+            const link = document.createElement('a');
+            link.download = `cupon-recorte-${codeSlug}.jpg`;
+            link.href = cropCanvas.toDataURL('image/jpeg', 0.90);
+            link.click();
+        }
+
+        // DESCARGAR AMBAS SEPARADAS
+        function downloadBothImages() {
+            triggerDownloadPost();
+            setTimeout(() => {
+                triggerDownloadStory();
+            }, 300);
+        }
+
+        const btnDescargar = document.getElementById('downloadBtn');
+        if (btnDescargar) btnDescargar.addEventListener('click', triggerDownloadPost);
+
+        const btnDescargarStory = document.getElementById('downloadStoryBtn');
+        if (btnDescargarStory) btnDescargarStory.addEventListener('click', triggerDownloadStory);
+
+        function copyText(text, btnElement) {
+            const originalHTML = btnElement.innerHTML;
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.top = "0";
+            textArea.style.left = "0";
+            textArea.style.position = "fixed";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+
+            try {
+                document.execCommand('copy');
+                btnElement.innerHTML = `✅ ¡Copiado!`;
+                setTimeout(() => { btnElement.innerHTML = originalHTML; }, 2000);
+            } catch (err) {
+                console.error('Error al copiar', err);
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function handleLinkCategoryChange() {
+            const select = document.getElementById('link-category');
+            const customInput = document.getElementById('custom-link-input');
+            if (select.value === 'custom') {
+                customInput.classList.remove('hidden');
+                customInput.focus();
+            } else {
+                customInput.classList.add('hidden');
+            }
+        }
+
+        function setGeneralLink() {
+            const select = document.getElementById('link-category');
+            select.value = 'https://meli.la/1JFGjTM';
+            handleLinkCategoryChange();
+        }
+
+        function setRandomLink() {
+            const select = document.getElementById('link-category');
+            const options = Array.from(select.options).filter(opt => opt.value !== 'custom');
+            const randomOption = options[Math.floor(Math.random() * options.length)];
+            select.value = randomOption.value;
+            handleLinkCategoryChange();
+        }
+
+        function getRedditLink() {
+            const select = document.getElementById('link-category');
+            if (select.value === 'custom') {
+                const customUrl = document.getElementById('custom-link-input').value.trim();
+                return customUrl !== '' ? customUrl : 'https://meli.la/1JFGjTM';
+            }
+            return select.value;
+        }
+
+        function copyReddit(btn) {
+            const t2CurrEl = document.getElementById('t2-curr');
+            let curr2 = (t2CurrEl && !t2CurrEl.classList.contains('hidden')) ? t2CurrEl.value.trim() : '';
+            let amt2 = document.getElementById('t2-amount') ? document.getElementById('t2-amount').value.trim() : '';
+            let suff2 = document.getElementById('t2-suffix') ? document.getElementById('t2-suffix').value.trim() : '';
+            let space2 = (suff2 === '' || suff2.startsWith('%') || suff2 === '%') ? '' : ' ';
+            let currSpace2 = curr2 !== '' ? ' ' : '';
+            const montoDesc = `${curr2}${currSpace2}${amt2}${space2}${suff2}`.trim();
+
+            const t3CurrEl = document.getElementById('t3-curr');
+            let curr3 = (t3CurrEl && !t3CurrEl.classList.contains('hidden')) ? t3CurrEl.value.trim() : '';
+            let amt3 = document.getElementById('t3-amount') ? document.getElementById('t3-amount').value.trim() : '';
+            const currSpace = curr3 !== '' ? ' ' : '';
+            const compraMin = `${curr3}${currSpace}${amt3}`.trim();
+
+            const platformName = isMercadoPago ? 'Mercado Pago' : 'Mercado Libre';
+            let texto = `Nuevo cupón para ${platformName} de **${montoDesc}** con `;
+
+            const topeContainer = document.getElementById('t3-tope-container');
+            if (topeContainer && !topeContainer.classList.contains('hidden')) {
+                let topeCurr = document.getElementById('t3-tope-curr') ? document.getElementById('t3-tope-curr').value.trim() : '';
+                let topeAmt = document.getElementById('t3-tope-amount') ? document.getElementById('t3-tope-amount').value.trim() : '';
+                let topeSpace = topeCurr !== '' ? ' ' : '';
+                let topeMonto = `${topeCurr}${topeSpace}${topeAmt}`.trim();
+                
+                texto += `mínimo de compra de **${compraMin}** y tope de **${topeMonto}**\n\n`;
+            } else {
+                texto += `mínimo de compra de **${compraMin}**\n\n`;
+            }
+
+            const linkAUtilizar = getRedditLink();
+            
+            texto += `# Activa el cupón 👉 [ACÁ](${linkAUtilizar})\n`;
+            texto += `Muchos más cupones en el Canal de WhatsApp:\n`;
+            texto += `* https://whatsapp.com/channel/0029VbCpFVy4CrflbQ64sC0X`;
+            
+            copyText(texto, btn);
+        }
+
+        function copyWhatsApp(btn) {
+            const texto = `*Activalo acá* 👉 https://meli.la/1B9XEc7`;
+            copyText(texto, btn);
+        }
+
+        function copyTwitter(btn) {
+            const t2CurrEl = document.getElementById('t2-curr');
+            let curr2 = (t2CurrEl && !t2CurrEl.classList.contains('hidden')) ? t2CurrEl.value.trim() : '';
+            let amt2 = document.getElementById('t2-amount') ? document.getElementById('t2-amount').value.trim() : '';
+            let suff2 = document.getElementById('t2-suffix') ? document.getElementById('t2-suffix').value.trim() : '';
+            let space2 = (suff2 === '' || suff2.startsWith('%') || suff2 === '%') ? '' : ' ';
+            let currSpace2 = curr2 !== '' ? ' ' : '';
+            const montoDesc = `${curr2}${currSpace2}${amt2}${space2}${suff2}`.trim();
+
+            const t3CurrEl = document.getElementById('t3-curr');
+            let curr3 = (t3CurrEl && !t3CurrEl.classList.contains('hidden')) ? t3CurrEl.value.trim() : '';
+            let amt3 = document.getElementById('t3-amount') ? document.getElementById('t3-amount').value.trim() : '';
+            const currSpace = curr3 !== '' ? ' ' : '';
+            const compraMin = `${curr3}${currSpace}${amt3}`.trim();
+
+            const cuponText = document.getElementById('t1-text') ? document.getElementById('t1-text').value.trim() : '';
+            const platformName = isMercadoPago ? 'Mercado Pago' : 'Mercado Libre';
+
+            let texto = `Nuevo cupón de descuento para ${platformName} de ${montoDesc} con mínimo de compra de ${compraMin}`;
+
+            const topeContainer = document.getElementById('t3-tope-container');
+            if (topeContainer && !topeContainer.classList.contains('hidden')) {
+                let topeCurr = document.getElementById('t3-tope-curr') ? document.getElementById('t3-tope-curr').value.trim() : '';
+                let topeAmt = document.getElementById('t3-tope-amount') ? document.getElementById('t3-tope-amount').value.trim() : '';
+                let topeSpace = topeCurr !== '' ? ' ' : '';
+                let topeMonto = `${topeCurr}${topeSpace}${topeAmt}`.trim();
+                
+                texto += ` y tope de reintegro de ${topeMonto}`;
+            }
+
+            texto += `\n\nCopia el cupón y pegalo en la app\n🎟️ ${cuponText}\n\nSeguíme para más cupones @Cuponcitos`;
+            
+            copyText(texto, btn);
+        }
+
+        async function pasteFromClipboard(inputId, btnElement) {
+            try {
+                const text = await navigator.clipboard.readText();
+                const inputEl = document.getElementById(inputId);
+                
+                if (inputEl && text) {
+                    inputEl.value = text.trim();
+                    inputEl.dispatchEvent(new Event('input')); 
+                    
+                    const originalHTML = btnElement.innerHTML;
+                    btnElement.innerHTML = `✅`;
+                    setTimeout(() => { btnElement.innerHTML = originalHTML; }, 2000);
+                }
+            } catch (err) {
+                console.error('Error al pegar del portapapeles: ', err);
+                const originalHTML = btnElement.innerHTML;
+                btnElement.innerHTML = `❌ Error`;
+                setTimeout(() => { btnElement.innerHTML = originalHTML; }, 2000);
+            }
+        }
+
+        // =========================================================================
+        // HISTORIAL DE CUPONES GUARDADOS (ALMACENA ÚLTIMOS 30, LISTA ÚLTIMOS 20)
+        // =========================================================================
+        const SAVED_COUPONS_KEY = 'oa_saved_coupons_v1';
+        const MAX_SAVED_COUPONS = 30;
+        const DEFAULT_VISIBLE_COUPONS = 20;
+
+        let savedCoupons = [];
+        let savedFilter = 'all'; // 'all' | 'ml' | 'mp'
+        let showAllSaved = false;
+        let savedGeneratorScrollY = 0;
+        let isSavedViewOpen = false;
+        let toastTimer = null;
+
+        // Respaldo en memoria para plantillas subidas manualmente en la sesión actual
+        const manualPostSrcByPlatform = { ml: null, mp: null };
+        const manualStorySrcByPlatform = { ml: null, mp: null };
+        const templateImageCache = new Map();
+
+        function escapeHtml(str) {
+            return String(str == null ? '' : str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function sanitizeFileSlug(code) {
+            const raw = String(code || '').trim().toLowerCase();
+            const cleaned = raw.replace(/[^a-z0-9_-]+/gi, '-').replace(/^-+|-+$/g, '');
+            return cleaned || 'cupon';
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('app-toast');
+            const inner = document.getElementById('app-toast-inner');
+            const text = document.getElementById('app-toast-text');
+            if (!toast || !inner || !text) return;
+
+            text.textContent = message;
+            if (type === 'success') {
+                inner.className = 'px-3.5 py-2.5 rounded-xl shadow-lg border text-xs sm:text-sm font-bold flex items-center gap-2 bg-emerald-600 text-white border-emerald-500';
+            } else if (type === 'error') {
+                inner.className = 'px-3.5 py-2.5 rounded-xl shadow-lg border text-xs sm:text-sm font-bold flex items-center gap-2 bg-red-600 text-white border-red-500';
+            } else {
+                inner.className = 'px-3.5 py-2.5 rounded-xl shadow-lg border text-xs sm:text-sm font-bold flex items-center gap-2 bg-gray-900 text-white border-gray-700';
+            }
+
+            toast.classList.remove('opacity-0', '-translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2400);
+        }
+
+        function updateCropLabel(yValue) {
+            const cropVal = document.getElementById('st-crop-y-val');
+            const cropRange = document.getElementById('st-crop-y-range');
+            const topCropBtn = document.getElementById('topDownloadCropBtn');
+            const parsed = parseInt(yValue, 10);
+            const y = Math.max(0, Math.min(1320, Number.isNaN(parsed) ? 621 : parsed));
+            const endY = y + 599;
+            const bottomLeft = 1920 - y - 600;
+            if (cropVal) cropVal.innerText = y;
+            if (cropRange) {
+                cropRange.innerText = `Descarta ${y} px arriba · Recorta 600 px (Y: ${y}–${endY}) · Descarta ${bottomLeft} px abajo`;
+            }
+            if (topCropBtn) {
+                topCropBtn.title = `Descargar Recorte 1080×600 (Y: ${y}–${endY})`;
+            }
+        }
+
+        function updateSavePlatformBadge() {
+            const pill = document.getElementById('save-platform-pill');
+            if (!pill) return;
+            if (isMercadoPago) {
+                pill.textContent = 'MP';
+                pill.className = 'px-1.5 py-0.5 rounded text-[10px] font-extrabold leading-none bg-[#009EE3] text-white border border-white/30';
+            } else {
+                pill.textContent = 'ML';
+                pill.className = 'px-1.5 py-0.5 rounded text-[10px] font-extrabold leading-none bg-[#FFE600] text-[#2D3277]';
+            }
+        }
+
+        function formatCouponTextsFromData(data) {
+            const rawCode = String((data.t1 && data.t1.text) || '').trim().toUpperCase();
+
+            const curr2 = (data.t2 && !data.t2.currHidden) ? String(data.t2.curr || '').trim() : '';
+            const amt2 = String((data.t2 && data.t2.amount) || '').trim();
+            const suff2 = String((data.t2 && data.t2.suffix) || '').trim();
+            const space2 = (suff2 === '' || suff2.startsWith('%') || suff2 === '%') ? '' : ' ';
+            const discountText = `${curr2}${amt2}${space2}${suff2}`;
+
+            const pref3 = String((data.t3 && data.t3.prefix) || '').trim();
+            const curr3 = (data.t3 && !data.t3.currHidden) ? String(data.t3.curr || '').trim() : '';
+            const amt3 = String((data.t3 && data.t3.amount) || '').trim();
+            const currSpace = curr3 !== '' ? ' ' : '';
+            let minPurchaseText = `${pref3} ${curr3}${currSpace}${amt3}`;
+
+            if (data.tope && data.tope.active) {
+                const topePref = data.tope.prefix != null ? String(data.tope.prefix) : '';
+                const topeCurr = String(data.tope.curr || '').trim();
+                const topeAmt = String(data.tope.amount || '').trim();
+                const topeSpace = topeCurr !== '' ? ' ' : '';
+                minPurchaseText += ` ${topePref} ${topeCurr}${topeSpace}${topeAmt}`;
+            }
+
+            return { rawCode, discountText, minPurchaseText };
+        }
+
+        function getIntOrDefault(el, fallback) {
+            if (!el) return fallback;
+            const parsed = parseInt(el.value, 10);
+            return Number.isNaN(parsed) ? fallback : parsed;
+        }
+
+        function captureCurrentCouponData() {
+            const t2CurrEl = document.getElementById('t2-curr');
+            const t3CurrEl = document.getElementById('t3-curr');
+            const topeContainer = document.getElementById('t3-tope-container');
+            const topePrefEl = document.getElementById('t3-tope-prefix');
+            const topeCurrEl = document.getElementById('t3-tope-curr');
+            const topeAmtEl = document.getElementById('t3-tope-amount');
+            const customPercentInput = document.getElementById('custom-percent-input');
+            const cropSlider = document.getElementById('st-crop-y');
+            const linkCatEl = document.getElementById('link-category');
+            const customLinkEl = document.getElementById('custom-link-input');
+
+            const data = {
+                platform: isMercadoPago ? 'mp' : 'ml',
+                priceMode: getSelectedPriceMode(),
+                customPercent: getIntOrDefault(customPercentInput, 10),
+                t1: {
+                    text: inputs.t1.text ? inputs.t1.text.value : '',
+                    size: getIntOrDefault(inputs.t1.size, 158),
+                    x: getIntOrDefault(inputs.t1.x, 482),
+                    y: getIntOrDefault(inputs.t1.y, 203)
+                },
+                t2: {
+                    curr: t2CurrEl ? t2CurrEl.value : '$',
+                    currHidden: t2CurrEl ? t2CurrEl.classList.contains('hidden') : false,
+                    amount: inputs.t2.amount ? inputs.t2.amount.value : '',
+                    suffix: inputs.t2.suffix ? inputs.t2.suffix.value : '',
+                    size: getIntOrDefault(inputs.t2.size, 158),
+                    x: getIntOrDefault(inputs.t2.x, 1272),
+                    y: getIntOrDefault(inputs.t2.y, 203)
+                },
+                t3: {
+                    prefix: inputs.t3.prefix ? inputs.t3.prefix.value : '',
+                    curr: t3CurrEl ? t3CurrEl.value : '$',
+                    currHidden: t3CurrEl ? t3CurrEl.classList.contains('hidden') : false,
+                    amount: inputs.t3.amount ? inputs.t3.amount.value : '',
+                    size: getIntOrDefault(inputs.t3.size, 30),
+                    x: getIntOrDefault(inputs.t3.x, 1265),
+                    y: getIntOrDefault(inputs.t3.y, 282)
+                },
+                tope: {
+                    active: topeContainer ? !topeContainer.classList.contains('hidden') : false,
+                    prefix: topePrefEl ? topePrefEl.value : 'y tope de',
+                    curr: topeCurrEl ? topeCurrEl.value : '$',
+                    amount: topeAmtEl ? topeAmtEl.value : '5.000'
+                },
+                link: {
+                    category: linkCatEl ? linkCatEl.value : 'https://meli.la/1JFGjTM',
+                    customUrl: customLinkEl ? customLinkEl.value : ''
+                },
+                story: {
+                    st1Font: storyInputs.st1.font ? storyInputs.st1.font.value : 'Roboto',
+                    st1Size: getIntOrDefault(storyInputs.st1.size, 160),
+                    st1Y: getIntOrDefault(storyInputs.st1.y, 833),
+                    blockFont: storyInputs.block.font ? storyInputs.block.font.value : 'Roboto',
+                    blockX: getIntOrDefault(storyInputs.block.x, 540),
+                    blockY: getIntOrDefault(storyInputs.block.y, 1050),
+                    gap: getIntOrDefault(storyInputs.block.gap, 85),
+                    st2Size: getIntOrDefault(storyInputs.st2.size, 90),
+                    st3Size: getIntOrDefault(storyInputs.st3.size, 45),
+                    showMinPurchase: !!showStoryMinPurchase,
+                    cropY: getIntOrDefault(cropSlider, 621)
+                }
+            };
+
+            data.formatted = formatCouponTextsFromData(data);
+            return data;
+        }
+
+        function loadSavedCouponsFromStorage() {
+            try {
+                const raw = localStorage.getItem(SAVED_COUPONS_KEY);
+                if (!raw) return [];
+                const parsed = JSON.parse(raw);
+                if (!Array.isArray(parsed)) return [];
+                return parsed
+                    .filter(item => item && typeof item === 'object' && item.id && item.t1 && item.t2 && item.t3)
+                    .sort((a, b) => (Number(b.savedAt) || 0) - (Number(a.savedAt) || 0))
+                    .slice(0, MAX_SAVED_COUPONS);
+            } catch (err) {
+                console.error('Error leyendo cupones guardados:', err);
+                return [];
+            }
+        }
+
+        function persistSavedCoupons() {
+            try {
+                localStorage.setItem(SAVED_COUPONS_KEY, JSON.stringify(savedCoupons.slice(0, MAX_SAVED_COUPONS)));
+                return true;
+            } catch (err) {
+                console.error('Error guardando en localStorage:', err);
+                showToast('No se pudo guardar en el navegador (almacenamiento lleno o bloqueado).', 'error');
+                return false;
+            }
+        }
+
+        function updateSavedCountBadge() {
+            const badge = document.getElementById('saved-count-badge');
+            if (badge) badge.textContent = String(savedCoupons.length);
+        }
+
+        function initSavedCoupons() {
+            savedCoupons = loadSavedCouponsFromStorage();
+            updateSavedCountBadge();
+            renderSavedCouponsList();
+        }
+
+        function saveCurrentCoupon(btnElement) {
+            const snapshot = captureCurrentCouponData();
+            const now = Date.now();
+            const entry = {
+                id: `${now}-${Math.random().toString(36).slice(2, 8)}`,
+                savedAt: now,
+                ...snapshot
+            };
+
+            savedCoupons.unshift(entry);
+            savedCoupons.sort((a, b) => (Number(b.savedAt) || 0) - (Number(a.savedAt) || 0));
+            if (savedCoupons.length > MAX_SAVED_COUPONS) {
+                savedCoupons = savedCoupons.slice(0, MAX_SAVED_COUPONS);
+            }
+
+            if (!persistSavedCoupons()) {
+                savedCoupons.shift();
+                return;
+            }
+
+            updateSavedCountBadge();
+            renderSavedCouponsList();
+
+            const platformLabel = entry.platform === 'mp' ? 'Mercado Pago' : 'Mercado Libre';
+            const displayCode = entry.formatted.rawCode || 'SIN CÓDIGO';
+            showToast(`Guardado: ${displayCode} (${platformLabel})`, 'success');
+
+            if (btnElement) {
+                if (!btnElement.dataset.origHtml) {
+                    btnElement.dataset.origHtml = btnElement.innerHTML;
+                }
+                if (btnElement._resetTimer) {
+                    clearTimeout(btnElement._resetTimer);
+                }
+                if (btnElement.id === 'topSaveCouponBtn') {
+                    btnElement.innerHTML = `<span class="text-sm leading-none">✅</span><span class="text-[7px] font-bold leading-none mt-0.5">OK</span>`;
+                } else {
+                    btnElement.innerHTML = `<span>✅ ¡Guardado! (${escapeHtml(platformLabel)})</span>`;
+                }
+                btnElement._resetTimer = setTimeout(() => {
+                    btnElement.innerHTML = btnElement.dataset.origHtml;
+                    btnElement._resetTimer = null;
+                }, 1700);
+            }
+        }
+
+        function openSavedCouponsView() {
+            if (!isSavedViewOpen) {
+                savedGeneratorScrollY = window.scrollY || window.pageYOffset || 0;
+            }
+            isSavedViewOpen = true;
+
+            const topBar = document.getElementById('generator-top-bar');
+            const mainEl = document.getElementById('generator-main');
+            const bottomBar = document.getElementById('quick-bottom-bar');
+            const bottomSpacer = document.getElementById('bottom-bar-spacer');
+            const savedView = document.getElementById('saved-coupons-view');
+            const navTab = document.getElementById('nav-saved-tab');
+
+            if (topBar) topBar.classList.add('hidden');
+            if (mainEl) mainEl.classList.add('hidden');
+            if (bottomBar) bottomBar.classList.add('hidden');
+            if (bottomSpacer) bottomSpacer.classList.add('hidden');
+            if (savedView) savedView.classList.remove('hidden');
+
+            if (navTab) {
+                navTab.setAttribute('aria-expanded', 'true');
+                navTab.classList.remove('bg-gray-100', 'dark:bg-gray-700', 'text-gray-700', 'dark:text-gray-200', 'border-gray-200', 'dark:border-gray-600');
+                navTab.classList.add('bg-brand-purple', 'dark:bg-indigo-600', 'text-white', 'border-brand-purple', 'dark:border-indigo-500', 'shadow-sm');
+            }
+
+            renderSavedCouponsList();
+            window.scrollTo(0, 0);
+        }
+
+        function closeSavedCouponsView(restoreScroll = true) {
+            if (!isSavedViewOpen) return;
+            isSavedViewOpen = false;
+
+            const topBar = document.getElementById('generator-top-bar');
+            const mainEl = document.getElementById('generator-main');
+            const bottomBar = document.getElementById('quick-bottom-bar');
+            const savedView = document.getElementById('saved-coupons-view');
+            const navTab = document.getElementById('nav-saved-tab');
+
+            if (savedView) savedView.classList.add('hidden');
+            if (topBar) topBar.classList.remove('hidden');
+            if (mainEl) mainEl.classList.remove('hidden');
+            if (bottomBar) bottomBar.classList.remove('hidden');
+            setBottomBarState(isBottomBarOpen);
+
+            if (navTab) {
+                navTab.setAttribute('aria-expanded', 'false');
+                navTab.classList.add('bg-gray-100', 'dark:bg-gray-700', 'text-gray-700', 'dark:text-gray-200', 'border-gray-200', 'dark:border-gray-600');
+                navTab.classList.remove('bg-brand-purple', 'dark:bg-indigo-600', 'text-white', 'border-brand-purple', 'dark:border-indigo-500', 'shadow-sm');
+            }
+
+            if (restoreScroll) {
+                window.scrollTo(0, savedGeneratorScrollY);
+            }
+        }
+
+        function setSavedFilter(filter) {
+            savedFilter = filter;
+            const ids = {
+                all: 'filter-saved-all',
+                ml: 'filter-saved-ml',
+                mp: 'filter-saved-mp'
+            };
+            Object.entries(ids).forEach(([key, id]) => {
+                const btn = document.getElementById(id);
+                if (!btn) return;
+                if (key === filter) {
+                    btn.className = 'px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition-colors bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm';
+                } else {
+                    btn.className = 'px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition-colors text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white';
+                }
+            });
+            renderSavedCouponsList();
+        }
+
+        function toggleShowAllSaved() {
+            showAllSaved = !showAllSaved;
+            renderSavedCouponsList();
+        }
+
+        function getLocalDateKey(ts) {
+            const d = new Date(Number(ts) || Date.now());
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
+        function formatDayHeaderLabel(dateKey) {
+            const parts = dateKey.split('-').map(n => parseInt(n, 10));
+            const target = new Date(parts[0], parts[1] - 1, parts[2]);
+            const now = new Date();
+            const todayKey = getLocalDateKey(now.getTime());
+            const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+            const yesterdayKey = getLocalDateKey(yesterday.getTime());
+
+            const weekday = target.toLocaleDateString('es-AR', { weekday: 'long' });
+            const weekdayCap = weekday.charAt(0).toUpperCase() + weekday.slice(1);
+            const ddmmyyyy = `${String(parts[2]).padStart(2, '0')}/${String(parts[1]).padStart(2, '0')}/${parts[0]}`;
+
+            if (dateKey === todayKey) return `Hoy · ${weekdayCap} ${ddmmyyyy}`;
+            if (dateKey === yesterdayKey) return `Ayer · ${weekdayCap} ${ddmmyyyy}`;
+            return `${weekdayCap} ${ddmmyyyy}`;
+        }
+
+        function formatSavedDateTime(ts) {
+            const d = new Date(Number(ts) || Date.now());
+            const dd = String(d.getDate()).padStart(2, '0');
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const yyyy = d.getFullYear();
+            const hh = String(d.getHours()).padStart(2, '0');
+            const min = String(d.getMinutes()).padStart(2, '0');
+            return `${dd}/${mm}/${yyyy} · ${hh}:${min}`;
+        }
+
+        function renderSavedCouponsList() {
+            const listEl = document.getElementById('saved-coupons-list');
+            const subtitleEl = document.getElementById('saved-coupons-subtitle');
+            const clearBtn = document.getElementById('clear-saved-btn');
+            const moreWrap = document.getElementById('saved-coupons-more-wrap');
+            const moreBtn = document.getElementById('saved-coupons-more-btn');
+            if (!listEl) return;
+
+            const sortedAll = savedCoupons
+                .slice()
+                .sort((a, b) => (Number(b.savedAt) || 0) - (Number(a.savedAt) || 0));
+
+            const filtered = savedFilter === 'all'
+                ? sortedAll
+                : sortedAll.filter(c => c.platform === savedFilter);
+
+            const limit = showAllSaved ? MAX_SAVED_COUPONS : DEFAULT_VISIBLE_COUPONS;
+            const visible = filtered.slice(0, limit);
+
+            if (subtitleEl) {
+                if (savedFilter === 'all') {
+                    subtitleEl.textContent = `Mostrando ${visible.length} de ${sortedAll.length} guardados (máx. ${MAX_SAVED_COUPONS})`;
+                } else {
+                    const fName = savedFilter === 'mp' ? 'Mercado Pago' : 'Mercado Libre';
+                    subtitleEl.textContent = `Mostrando ${visible.length} de ${filtered.length} (${fName}) · ${sortedAll.length}/${MAX_SAVED_COUPONS} guardados`;
+                }
+            }
+
+            if (clearBtn) {
+                clearBtn.classList.toggle('hidden', sortedAll.length === 0);
+            }
+
+            if (moreWrap && moreBtn) {
+                if (filtered.length > DEFAULT_VISIBLE_COUPONS) {
+                    moreWrap.classList.remove('hidden');
+                    if (showAllSaved) {
+                        moreBtn.textContent = `Mostrar solo los últimos ${DEFAULT_VISIBLE_COUPONS}`;
+                    } else {
+                        const hiddenCount = filtered.length - DEFAULT_VISIBLE_COUPONS;
+                        moreBtn.textContent = `Ver ${hiddenCount} ${hiddenCount === 1 ? 'cupón anterior' : 'cupones anteriores'} (hasta ${filtered.length})`;
+                    }
+                } else {
+                    moreWrap.classList.add('hidden');
+                }
+            }
+
+            if (visible.length === 0) {
+                const isFilteredEmpty = sortedAll.length > 0 && savedFilter !== 'all';
+                listEl.innerHTML = `
+                    <div class="bg-white dark:bg-gray-800 border border-dashed border-gray-300 dark:border-gray-600 rounded-2xl p-8 sm:p-10 text-center">
+                        <svg class="w-12 h-12 mx-auto text-gray-300 dark:text-gray-600 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path></svg>
+                        <p class="text-sm sm:text-base font-bold text-gray-700 dark:text-gray-200 mb-1">
+                            ${isFilteredEmpty ? 'No hay cupones guardados para este filtro' : 'Todavía no guardaste ningún cupón'}
+                        </p>
+                        <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mb-4">
+                            ${isFilteredEmpty ? 'Probá cambiar el filtro a «Todos» para ver tu historial.' : 'Tocá en «Guardar cupón» en el generador para almacenarlo acá con toda su configuración.'}
+                        </p>
+                        ${isFilteredEmpty
+                            ? `<button type="button" onclick="setSavedFilter('all')" class="px-4 py-2 rounded-xl bg-brand-purple hover:bg-brand-purple/90 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">Ver todos</button>`
+                            : `<button type="button" onclick="closeSavedCouponsView()" class="px-4 py-2 rounded-xl bg-brand-purple hover:bg-brand-purple/90 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">Volver al generador</button>`
+                        }
+                    </div>
+                `;
+                return;
+            }
+
+            // Agrupar manteniendo el orden descendente (más reciente siempre arriba)
+            const groups = [];
+            let currentKey = null;
+            let currentGroup = null;
+            visible.forEach(coupon => {
+                const key = getLocalDateKey(coupon.savedAt);
+                if (key !== currentKey) {
+                    currentKey = key;
+                    currentGroup = { dateKey: key, items: [] };
+                    groups.push(currentGroup);
+                }
+                currentGroup.items.push(coupon);
+            });
+
+            listEl.innerHTML = groups.map(group => {
+                const dayTitle = formatDayHeaderLabel(group.dateKey);
+                const countLabel = group.items.length === 1 ? '1 cupón' : `${group.items.length} cupones`;
+
+                const cardsHtml = group.items.map(coupon => {
+                    const fmt = coupon.formatted || formatCouponTextsFromData(coupon);
+                    const codeDisplay = fmt.rawCode ? escapeHtml(fmt.rawCode) : 'SIN CÓDIGO';
+                    const isMP = coupon.platform === 'mp';
+                    const borderClass = isMP ? 'border-[#009EE3]' : 'border-[#FFE600]';
+                    const badgeClass = isMP
+                        ? 'bg-[#009EE3] text-white'
+                        : 'bg-[#FFE600] text-[#2D3277]';
+                    const badgeText = isMP ? 'Mercado Pago' : 'Mercado Libre';
+                    const dateTimeStr = formatSavedDateTime(coupon.savedAt);
+                    const rawCropY = (coupon.story && coupon.story.cropY !== undefined && coupon.story.cropY !== null)
+                        ? parseInt(coupon.story.cropY, 10)
+                        : 621;
+                    const cropY = Number.isNaN(rawCropY) ? 621 : Math.max(0, Math.min(1320, rawCropY));
+                    const storyMinTag = (coupon.story && coupon.story.showMinPurchase)
+                        ? `<span class="px-1.5 py-0.5 rounded bg-pink-100 dark:bg-pink-900/40 text-pink-700 dark:text-pink-300 text-[10px] font-bold">Mín. en historia</span>`
+                        : '';
+                    const safeId = escapeHtml(coupon.id);
+
+                    return `
+                        <article class="bg-white dark:bg-[#1f2937] rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 border-l-4 ${borderClass} p-3.5 sm:p-4 transition-shadow hover:shadow-md">
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        <h3 class="font-bebas text-2xl sm:text-3xl tracking-wider text-brand-purple dark:text-indigo-300 leading-none truncate">${codeDisplay}</h3>
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-extrabold tracking-wide ${badgeClass} shrink-0">${badgeText}</span>
+                                        ${storyMinTag}
+                                    </div>
+                                    <p class="mt-1 text-xs sm:text-sm text-gray-600 dark:text-gray-300 break-words">
+                                        <span class="font-bold text-gray-900 dark:text-white">${escapeHtml(fmt.discountText)}</span>
+                                        <span class="text-gray-400 mx-1">·</span>
+                                        <span>${escapeHtml(fmt.minPurchaseText)}</span>
+                                        <span class="text-gray-400 mx-1">·</span>
+                                        <span class="font-mono text-[11px] text-amber-600 dark:text-amber-400">Recorte Y:${cropY}</span>
+                                    </p>
+                                </div>
+
+                                <div class="flex flex-col items-end gap-1.5 shrink-0">
+                                    <span class="text-[11px] sm:text-xs font-mono text-gray-500 dark:text-gray-400 whitespace-nowrap">${escapeHtml(dateTimeStr)}</span>
+                                    <div class="flex items-center gap-1">
+                                        <button type="button" onclick="loadCouponIntoEditor('${safeId}')" title="Cargar este cupón en el editor" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 text-[10px] sm:text-[11px] font-bold transition-colors">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                                            <span>Cargar</span>
+                                        </button>
+                                        <button type="button" onclick="deleteSavedCoupon('${safeId}')" title="Eliminar cupón guardado" class="p-1.5 rounded-lg text-gray-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 transition-colors">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Los 3 botones de descarga íntegra -->
+                            <div class="grid grid-cols-3 gap-1.5 sm:gap-2 mt-3 pt-2.5 border-t border-gray-100 dark:border-gray-700/80">
+                                <button type="button" onclick="downloadSavedCoupon('${safeId}', 'post', this)" title="Descargar imagen para Post (${badgeText})" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-1.5 sm:px-3 rounded-xl shadow-sm transition-colors flex items-center justify-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs whitespace-nowrap">
+                                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                    <span>Post</span>
+                                </button>
+                                <button type="button" onclick="downloadSavedCoupon('${safeId}', 'story', this)" title="Descargar imagen vertical 1080×1920 (${badgeText})" class="bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-700 hover:to-purple-700 text-white font-bold py-2 px-1.5 sm:px-3 rounded-xl shadow-sm transition-colors flex items-center justify-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs whitespace-nowrap">
+                                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                    <span>Vertical</span>
+                                </button>
+                                <button type="button" onclick="downloadSavedCoupon('${safeId}', 'crop', this)" title="Descargar recorte vertical 1080×600 desde Y:${cropY} (${badgeText})" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-1.5 sm:px-3 rounded-xl shadow-sm transition-colors flex items-center justify-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs whitespace-nowrap">
+                                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                    <span class="sm:hidden">Recorte</span>
+                                    <span class="hidden sm:inline">Recorte 600</span>
+                                </button>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="space-y-2.5">
+                        <div class="flex items-center gap-2.5 pt-1">
+                            <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-gray-600 dark:text-gray-300 whitespace-nowrap">${escapeHtml(dayTitle)}</span>
+                            <div class="flex-1 h-px bg-gray-300 dark:bg-gray-700"></div>
+                            <span class="text-[11px] font-bold text-gray-500 dark:text-gray-400 bg-gray-200/80 dark:bg-gray-800 px-2 py-0.5 rounded-full whitespace-nowrap">${escapeHtml(countLabel)}</span>
+                        </div>
+                        <div class="space-y-2.5">
+                            ${cardsHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function deleteSavedCoupon(id) {
+            const target = savedCoupons.find(c => c.id === id);
+            if (!target) return;
+            const label = (target.formatted && target.formatted.rawCode) ? target.formatted.rawCode : 'este cupón';
+            if (!confirm(`¿Eliminar "${label}" de Cupones guardados?`)) return;
+
+            savedCoupons = savedCoupons.filter(c => c.id !== id);
+            persistSavedCoupons();
+            updateSavedCountBadge();
+            renderSavedCouponsList();
+            showToast(`Eliminado: ${label}`);
+        }
+
+        function clearAllSavedCoupons() {
+            if (savedCoupons.length === 0) return;
+            if (!confirm(`¿Vaciar los ${savedCoupons.length} cupones guardados? Esta acción no se puede deshacer.`)) return;
+
+            savedCoupons = [];
+            showAllSaved = false;
+            persistSavedCoupons();
+            updateSavedCountBadge();
+            renderSavedCouponsList();
+            showToast('Se vaciaron todos los cupones guardados.');
+        }
+
+        function loadCouponIntoEditor(id) {
+            const c = savedCoupons.find(item => item.id === id);
+            if (!c) return;
+
+            // Plataforma (Mercado Libre / Mercado Pago)
+            const wantMP = c.platform === 'mp';
+            const platformToggle = document.getElementById('toggle-platform');
+            if (platformToggle) {
+                platformToggle.checked = wantMP;
+                if (isMercadoPago !== wantMP) {
+                    togglePlatform(platformToggle);
+                } else {
+                    updateSavePlatformBadge();
+                }
+            }
+
+            // Código (t1)
+            if (inputs.t1.text) inputs.t1.text.value = c.t1.text != null ? c.t1.text : '';
+            if (inputs.t1.size) { inputs.t1.size.value = c.t1.size; if (inputs.t1.sizeVal) inputs.t1.sizeVal.innerText = c.t1.size; }
+            if (inputs.t1.x) { inputs.t1.x.value = c.t1.x; if (inputs.t1.xVal) inputs.t1.xVal.innerText = c.t1.x; }
+            if (inputs.t1.y) { inputs.t1.y.value = c.t1.y; if (inputs.t1.yVal) inputs.t1.yVal.innerText = c.t1.y; }
+
+            // Descuento (t2)
+            const t2CurrEl = document.getElementById('t2-curr');
+            const t2ModeText = document.getElementById('t2-mode-text');
+            const qbCurrBadge = document.getElementById('qb-curr-badge');
+            if (t2CurrEl) {
+                t2CurrEl.value = c.t2.curr != null ? c.t2.curr : '$';
+                t2CurrEl.classList.toggle('hidden', !!c.t2.currHidden);
+                if (t2ModeText) t2ModeText.innerText = c.t2.currHidden ? 'Cambiar a $' : 'Cambiar a %';
+                if (qbCurrBadge) qbCurrBadge.innerText = c.t2.currHidden ? '%' : '$';
+            }
+            if (inputs.t2.amount) inputs.t2.amount.value = c.t2.amount != null ? c.t2.amount : '';
+            if (inputs.t2.suffix) inputs.t2.suffix.value = c.t2.suffix != null ? c.t2.suffix : '';
+            if (inputs.t2.size) { inputs.t2.size.value = c.t2.size; if (inputs.t2.sizeVal) inputs.t2.sizeVal.innerText = c.t2.size; }
+            if (inputs.t2.x) { inputs.t2.x.value = c.t2.x; if (inputs.t2.xVal) inputs.t2.xVal.innerText = c.t2.x; }
+            if (inputs.t2.y) { inputs.t2.y.value = c.t2.y; if (inputs.t2.yVal) inputs.t2.yVal.innerText = c.t2.y; }
+
+            // Modo de relación de precios
+            const mode = c.priceMode || 'auto';
+            const radio = document.querySelector(`input[name="price_mode"][value="${mode}"]`);
+            if (radio) radio.checked = true;
+            const customContainer = document.getElementById('custom-percent-container');
+            const customInput = document.getElementById('custom-percent-input');
+            const customSlider = document.getElementById('custom-percent-slider');
+            const pct = (c.customPercent != null && !Number.isNaN(parseInt(c.customPercent, 10))) ? parseInt(c.customPercent, 10) : 10;
+            if (customInput) customInput.value = pct;
+            if (customSlider) customSlider.value = pct;
+            if (customContainer) customContainer.classList.toggle('hidden', mode !== 'custom');
+
+            // Compra mínima (t3)
+            if (inputs.t3.prefix) inputs.t3.prefix.value = c.t3.prefix != null ? c.t3.prefix : '';
+            const t3CurrEl = document.getElementById('t3-curr');
+            const btnT3Curr = document.getElementById('btn-t3-curr');
+            if (t3CurrEl) {
+                t3CurrEl.value = c.t3.curr != null ? c.t3.curr : '$';
+                t3CurrEl.classList.toggle('hidden', !!c.t3.currHidden);
+                if (btnT3Curr) {
+                    const span = btnT3Curr.querySelector('span');
+                    if (span) span.innerText = c.t3.currHidden ? 'Mostrar $' : 'Ocultar $';
+                }
+            }
+            if (inputs.t3.amount) {
+                inputs.t3.amount.value = c.t3.amount != null ? c.t3.amount : '';
+                if (mode === 'manual') {
+                    inputs.t3.amount.readOnly = false;
+                    inputs.t3.amount.classList.remove('bg-gray-200', 'dark:bg-gray-700', 'opacity-80', 'cursor-not-allowed');
+                    inputs.t3.amount.classList.add('bg-white', 'dark:bg-gray-900');
+                } else {
+                    inputs.t3.amount.readOnly = true;
+                    inputs.t3.amount.classList.add('bg-gray-200', 'dark:bg-gray-700', 'opacity-80', 'cursor-not-allowed');
+                    inputs.t3.amount.classList.remove('bg-white', 'dark:bg-gray-900');
+                }
+            }
+            if (inputs.t3.size) { inputs.t3.size.value = c.t3.size; if (inputs.t3.sizeVal) inputs.t3.sizeVal.innerText = c.t3.size; }
+            if (inputs.t3.x) { inputs.t3.x.value = c.t3.x; if (inputs.t3.xVal) inputs.t3.xVal.innerText = c.t3.x; }
+            if (inputs.t3.y) { inputs.t3.y.value = c.t3.y; if (inputs.t3.yVal) inputs.t3.yVal.innerText = c.t3.y; }
+
+            // Tope
+            const topeContainer = document.getElementById('t3-tope-container');
+            const topeBtnText = document.getElementById('t3-tope-text');
+            const topePrefEl = document.getElementById('t3-tope-prefix');
+            const topeCurrEl = document.getElementById('t3-tope-curr');
+            const topeAmtEl = document.getElementById('t3-tope-amount');
+            const topeActive = !!(c.tope && c.tope.active);
+            if (topeContainer) topeContainer.classList.toggle('hidden', !topeActive);
+            if (topeBtnText) topeBtnText.innerText = topeActive ? 'Quitar Tope' : 'Añadir Tope';
+            if (topePrefEl && c.tope) topePrefEl.value = c.tope.prefix != null ? c.tope.prefix : 'y tope de';
+            if (topeCurrEl && c.tope) topeCurrEl.value = c.tope.curr != null ? c.tope.curr : '$';
+            if (topeAmtEl && c.tope) topeAmtEl.value = c.tope.amount != null ? c.tope.amount : '5.000';
+
+            // Link de Reddit guardado
+            if (c.link) {
+                const linkCatEl = document.getElementById('link-category');
+                const customLinkEl = document.getElementById('custom-link-input');
+                if (linkCatEl && c.link.category) {
+                    const hasOpt = Array.from(linkCatEl.options).some(opt => opt.value === c.link.category);
+                    if (hasOpt) linkCatEl.value = c.link.category;
+                }
+                if (customLinkEl) {
+                    customLinkEl.value = c.link.customUrl || '';
+                    customLinkEl.classList.toggle('hidden', !(linkCatEl && linkCatEl.value === 'custom'));
+                }
+            }
+
+            // Historia IG y recorte
+            if (c.story) {
+                if (storyInputs.st1.font && c.story.st1Font) storyInputs.st1.font.value = c.story.st1Font;
+                if (storyInputs.st1.size) { storyInputs.st1.size.value = c.story.st1Size; if (storyInputs.st1.sizeVal) storyInputs.st1.sizeVal.innerText = c.story.st1Size; }
+                if (storyInputs.st1.y) { storyInputs.st1.y.value = c.story.st1Y; if (storyInputs.st1.yVal) storyInputs.st1.yVal.innerText = c.story.st1Y; }
+                if (storyInputs.block.font && c.story.blockFont) storyInputs.block.font.value = c.story.blockFont;
+                if (storyInputs.block.x) { storyInputs.block.x.value = c.story.blockX; if (storyInputs.block.xVal) storyInputs.block.xVal.innerText = c.story.blockX; }
+                if (storyInputs.block.y) { storyInputs.block.y.value = c.story.blockY; if (storyInputs.block.yVal) storyInputs.block.yVal.innerText = c.story.blockY; }
+                if (storyInputs.block.gap) { storyInputs.block.gap.value = c.story.gap; if (storyInputs.block.gapVal) storyInputs.block.gapVal.innerText = c.story.gap; }
+                if (storyInputs.st2.size) { storyInputs.st2.size.value = c.story.st2Size; if (storyInputs.st2.sizeVal) storyInputs.st2.sizeVal.innerText = c.story.st2Size; }
+                if (storyInputs.st3.size) { storyInputs.st3.size.value = c.story.st3Size; if (storyInputs.st3.sizeVal) storyInputs.st3.sizeVal.innerText = c.story.st3Size; }
+
+                showStoryMinPurchase = !!c.story.showMinPurchase;
+                const storyMinText = document.getElementById('story-min-btn-text');
+                const sizeControl = document.getElementById('st3-size-control');
+                const gapControl = document.getElementById('st-gap-control');
+                if (showStoryMinPurchase) {
+                    if (storyMinText) storyMinText.innerText = 'Quitar Compra Mín.';
+                    if (sizeControl) sizeControl.classList.remove('hidden');
+                    if (gapControl) gapControl.classList.remove('hidden');
+                } else {
+                    if (storyMinText) storyMinText.innerText = 'Añadir Compra Mín.';
+                    if (sizeControl) sizeControl.classList.add('hidden');
+                    if (gapControl) gapControl.classList.add('hidden');
+                }
+
+                const cropSlider = document.getElementById('st-crop-y');
+                const rawCropY = (c.story.cropY !== undefined && c.story.cropY !== null) ? parseInt(c.story.cropY, 10) : 621;
+                const cropY = Number.isNaN(rawCropY) ? 621 : Math.max(0, Math.min(1320, rawCropY));
+                if (cropSlider) cropSlider.value = cropY;
+                updateCropLabel(cropY);
+            }
+
+            syncQuickBarFromMain();
+            drawAllCanvases();
+            closeSavedCouponsView(false);
+            window.scrollTo(0, 0);
+            const codeText = (c.formatted && c.formatted.rawCode) ? c.formatted.rawCode : 'Cupón';
+            showToast(`Cargado en el editor: ${codeText} (${wantMP ? 'Mercado Pago' : 'Mercado Libre'})`, 'success');
+        }
+
+        function loadSingleImageSrc(src) {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                img.onload = () => resolve(img);
+                img.onerror = () => reject(new Error(`No se pudo cargar ${src}`));
+                img.src = src;
+            });
+        }
+
+        async function loadTemplateForCoupon(platform, kind) {
+            const pKey = platform === 'mp' ? 'mp' : 'ml';
+            const src = kind === 'post'
+                ? (pKey === 'mp' ? TEMPLATE_MP : TEMPLATE_MELI)
+                : (pKey === 'mp' ? STORY_TEMPLATE_MP : STORY_TEMPLATE_MELI);
+
+            if (templateImageCache.has(src)) {
+                return templateImageCache.get(src);
+            }
+
+            try {
+                const img = await loadSingleImageSrc(src);
+                templateImageCache.set(src, img);
+                return img;
+            } catch (err) {
+                // Respaldo: si el usuario subió manualmente esa plantilla durante la sesión actual
+                const manualSrc = kind === 'post' ? manualPostSrcByPlatform[pKey] : manualStorySrcByPlatform[pKey];
+                if (manualSrc) {
+                    try {
+                        return await loadSingleImageSrc(manualSrc);
+                    } catch (err2) {
+                        return null;
+                    }
+                }
+                return null;
+            }
+        }
+
+        async function ensureFontsForCoupon(coupon) {
+            if (!document.fonts) return;
+            try {
+                const st = coupon.story || {};
+                const loads = [
+                    document.fonts.load('158px "Bebas Neue Pro"'),
+                    document.fonts.load('158px "Bebas Neue"'),
+                    document.fonts.load('600 30px "Source Sans 3"')
+                ];
+                if (st.st1Font) loads.push(document.fonts.load(`700 160px "${st.st1Font}"`));
+                if (st.blockFont) loads.push(document.fonts.load(`700 90px "${st.blockFont}"`));
+                await Promise.allSettled(loads);
+                await document.fonts.ready;
+            } catch (err) {
+                // Ignorar si el navegador no soporta Font Loading API completo
+            }
+        }
+
+        async function downloadSavedCoupon(id, kind, btnElement) {
+            const coupon = savedCoupons.find(c => c.id === id);
+            if (!coupon) return;
+
+            const fmt = coupon.formatted || formatCouponTextsFromData(coupon);
+            const codeSlug = sanitizeFileSlug(fmt.rawCode);
+            const platformName = coupon.platform === 'mp' ? 'Mercado Pago' : 'Mercado Libre';
+
+            if (btnElement) {
+                if (!btnElement.dataset.origHtml) btnElement.dataset.origHtml = btnElement.innerHTML;
+                if (btnElement._resetTimer) clearTimeout(btnElement._resetTimer);
+                btnElement.disabled = true;
+                btnElement.innerHTML = `<span class="animate-pulse">...</span>`;
+            }
+
+            try {
+                await ensureFontsForCoupon(coupon);
+
+                if (kind === 'post') {
+                    const img = await loadTemplateForCoupon(coupon.platform, 'post');
+                    if (!img) {
+                        const expectedFile = coupon.platform === 'mp' ? TEMPLATE_MP : TEMPLATE_MELI;
+                        showToast(`No se pudo cargar la plantilla "${expectedFile}" para el Post.`, 'error');
+                        return;
+                    }
+                    const offCanvas = document.createElement('canvas');
+                    renderPostToCanvas(offCanvas, img, { ...coupon, formatted: fmt });
+                    const link = document.createElement('a');
+                    link.download = `cupon-${codeSlug}.jpg`;
+                    link.href = offCanvas.toDataURL('image/jpeg', 0.90);
+                    link.click();
+                    showToast(`Post descargado: ${fmt.rawCode || 'CUPÓN'} (${platformName})`, 'success');
+                } else {
+                    const img = await loadTemplateForCoupon(coupon.platform, 'story');
+                    const offStoryCanvas = document.createElement('canvas');
+                    renderStoryToCanvas(offStoryCanvas, img, { ...coupon, formatted: fmt });
+
+                    if (kind === 'story') {
+                        const link = document.createElement('a');
+                        link.download = `cupon-story-${codeSlug}.jpg`;
+                        link.href = offStoryCanvas.toDataURL('image/jpeg', 0.90);
+                        link.click();
+                        showToast(`Vertical descargada: ${fmt.rawCode || 'CUPÓN'} (${platformName})`, 'success');
+                    } else if (kind === 'crop') {
+                        const rawCropY = (coupon.story && coupon.story.cropY !== undefined && coupon.story.cropY !== null)
+                            ? parseInt(coupon.story.cropY, 10)
+                            : 621;
+                        const cropY = Number.isNaN(rawCropY) ? 621 : rawCropY;
+                        const cropWidth = 1080;
+                        const cropHeight = 600;
+                        const clampedY = Math.max(0, Math.min(1920 - cropHeight, cropY));
+
+                        const cropCanvas = document.createElement('canvas');
+                        cropCanvas.width = cropWidth;
+                        cropCanvas.height = cropHeight;
+                        const cropCtx = cropCanvas.getContext('2d');
+                        cropCtx.drawImage(
+                            offStoryCanvas,
+                            0, clampedY, cropWidth, cropHeight,
+                            0, 0, cropWidth, cropHeight
+                        );
+
+                        const link = document.createElement('a');
+                        link.download = `cupon-recorte-${codeSlug}.jpg`;
+                        link.href = cropCanvas.toDataURL('image/jpeg', 0.90);
+                        link.click();
+                        showToast(`Recorte 600 descargado: ${fmt.rawCode || 'CUPÓN'} (${platformName})`, 'success');
+                    }
+                }
+            } catch (err) {
+                console.error('Error al descargar cupón guardado:', err);
+                showToast('Ocurrió un error al generar la imagen del cupón.', 'error');
+            } finally {
+                if (btnElement) {
+                    btnElement.disabled = false;
+                    btnElement.innerHTML = `<span>✅</span>`;
+                    btnElement._resetTimer = setTimeout(() => {
+                        btnElement.innerHTML = btnElement.dataset.origHtml;
+                        btnElement._resetTimer = null;
+                    }, 1200);
+                }
+            }
+        }
+    </script>
+    <script src="github-sync.js"></script>
+</body>
+</html>
