@@ -458,7 +458,7 @@
       #oa-gh-bar {
         position: fixed;
         left: 12px;
-        bottom: 70px;
+        bottom: 100px;
         z-index: 99999;
         display: flex;
         align-items: center;
