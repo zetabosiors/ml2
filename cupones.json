@@ -1,5 +1,64 @@
 [
   {
+    "id": "1797854394455-m09pd2",
+    "savedAt": 1797854394455,
+    "platform": "ml",
+    "priceMode": "auto",
+    "customPercent": 10,
+    "t1": {
+      "text": "SANTACLAUS50K",
+      "size": 158,
+      "x": 482,
+      "y": 203
+    },
+    "t2": {
+      "curr": "$",
+      "currHidden": false,
+      "amount": "50.000",
+      "suffix": "OFF",
+      "size": 158,
+      "x": 1272,
+      "y": 203
+    },
+    "t3": {
+      "prefix": "Compra mín de",
+      "curr": "$",
+      "currHidden": false,
+      "amount": "500.000",
+      "size": 30,
+      "x": 1265,
+      "y": 282
+    },
+    "tope": {
+      "active": false,
+      "prefix": "y tope de",
+      "curr": "$",
+      "amount": "5.000"
+    },
+    "link": {
+      "category": "https://meli.la/1JFGjTM",
+      "customUrl": ""
+    },
+    "story": {
+      "st1Font": "Roboto",
+      "st1Size": 160,
+      "st1Y": 860,
+      "blockFont": "Roboto",
+      "blockX": 540,
+      "blockY": 960,
+      "gap": 78,
+      "st2Size": 77,
+      "st3Size": 44,
+      "showMinPurchase": false,
+      "cropY": 621
+    },
+    "formatted": {
+      "rawCode": "SANTACLAUS50K",
+      "discountText": "$50.000 OFF",
+      "minPurchaseText": "Compra mín de $ 500.000"
+    }
+  },
+  {
     "id": "1797854345047-4i6snq",
     "savedAt": 1797854345047,
     "platform": "ml",
