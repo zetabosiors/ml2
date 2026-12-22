@@ -1,5 +1,64 @@
 [
   {
+    "id": "1797980608527-9gss7i",
+    "savedAt": 1797980608527,
+    "platform": "ml",
+    "priceMode": "auto",
+    "customPercent": 10,
+    "t1": {
+      "text": "GALLETITAS",
+      "size": 158,
+      "x": 482,
+      "y": 203
+    },
+    "t2": {
+      "curr": "$",
+      "currHidden": false,
+      "amount": "10.000",
+      "suffix": "OFF",
+      "size": 158,
+      "x": 1272,
+      "y": 203
+    },
+    "t3": {
+      "prefix": "Compra mín de",
+      "curr": "$",
+      "currHidden": false,
+      "amount": "100.000",
+      "size": 30,
+      "x": 1265,
+      "y": 282
+    },
+    "tope": {
+      "active": false,
+      "prefix": "y tope de",
+      "curr": "$",
+      "amount": "5.000"
+    },
+    "link": {
+      "category": "https://meli.la/1JFGjTM",
+      "customUrl": ""
+    },
+    "story": {
+      "st1Font": "Roboto",
+      "st1Size": 160,
+      "st1Y": 860,
+      "blockFont": "Roboto",
+      "blockX": 540,
+      "blockY": 960,
+      "gap": 78,
+      "st2Size": 77,
+      "st3Size": 44,
+      "showMinPurchase": false,
+      "cropY": 621
+    },
+    "formatted": {
+      "rawCode": "GALLETITAS",
+      "discountText": "$10.000 OFF",
+      "minPurchaseText": "Compra mín de $ 100.000"
+    }
+  },
+  {
     "id": "1797961073125-zsdcyc",
     "savedAt": 1797961073125,
     "platform": "ml",
