@@ -1,5 +1,64 @@
 [
   {
+    "id": "1797905778120-b984dp",
+    "savedAt": 1797905778120,
+    "platform": "ml",
+    "priceMode": "manual",
+    "customPercent": 10,
+    "t1": {
+      "text": "REGALOML",
+      "size": 158,
+      "x": 482,
+      "y": 203
+    },
+    "t2": {
+      "curr": "$",
+      "currHidden": false,
+      "amount": "15.000",
+      "suffix": "OFF",
+      "size": 158,
+      "x": 1272,
+      "y": 203
+    },
+    "t3": {
+      "prefix": "Compra mín de",
+      "curr": "$",
+      "currHidden": false,
+      "amount": "125.000",
+      "size": 30,
+      "x": 1265,
+      "y": 282
+    },
+    "tope": {
+      "active": false,
+      "prefix": "y tope de",
+      "curr": "$",
+      "amount": "5.000"
+    },
+    "link": {
+      "category": "https://meli.la/1JFGjTM",
+      "customUrl": ""
+    },
+    "story": {
+      "st1Font": "Roboto",
+      "st1Size": 160,
+      "st1Y": 860,
+      "blockFont": "Roboto",
+      "blockX": 540,
+      "blockY": 960,
+      "gap": 78,
+      "st2Size": 77,
+      "st3Size": 44,
+      "showMinPurchase": false,
+      "cropY": 621
+    },
+    "formatted": {
+      "rawCode": "REGALOML",
+      "discountText": "$15.000 OFF",
+      "minPurchaseText": "Compra mín de $ 125.000"
+    }
+  },
+  {
     "id": "1797905760443-w5lniy",
     "savedAt": 1797905760443,
     "platform": "ml",
