@@ -1,5 +1,64 @@
 [
   {
+    "id": "1798046773722-cuc7ni",
+    "savedAt": 1798046773722,
+    "platform": "ml",
+    "priceMode": "manual",
+    "customPercent": 10,
+    "t1": {
+      "text": "CLUBJUANA",
+      "size": 158,
+      "x": 482,
+      "y": 203
+    },
+    "t2": {
+      "curr": "$",
+      "currHidden": true,
+      "amount": "10",
+      "suffix": "% OFF",
+      "size": 158,
+      "x": 1272,
+      "y": 203
+    },
+    "t3": {
+      "prefix": "Mín.",
+      "curr": "$",
+      "currHidden": false,
+      "amount": "40.000",
+      "size": 27,
+      "x": 1265,
+      "y": 284
+    },
+    "tope": {
+      "active": true,
+      "prefix": "y tope de",
+      "curr": "$",
+      "amount": "4.000"
+    },
+    "link": {
+      "category": "https://meli.la/1JFGjTM",
+      "customUrl": ""
+    },
+    "story": {
+      "st1Font": "Roboto",
+      "st1Size": 160,
+      "st1Y": 860,
+      "blockFont": "Roboto",
+      "blockX": 540,
+      "blockY": 960,
+      "gap": 78,
+      "st2Size": 77,
+      "st3Size": 44,
+      "showMinPurchase": false,
+      "cropY": 621
+    },
+    "formatted": {
+      "rawCode": "CLUBJUANA",
+      "discountText": "10% OFF",
+      "minPurchaseText": "Mín. $ 40.000 y tope de $ 4.000"
+    }
+  },
+  {
     "id": "1798034861130-fn5488",
     "savedAt": 1798034861130,
     "platform": "ml",
