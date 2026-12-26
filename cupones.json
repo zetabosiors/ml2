@@ -1,5 +1,64 @@
 [
   {
+    "id": "1798288037333-qy831h",
+    "savedAt": 1798288037333,
+    "platform": "ml",
+    "priceMode": "auto",
+    "customPercent": 10,
+    "t1": {
+      "text": "PLAYAYAHORRO",
+      "size": 158,
+      "x": 482,
+      "y": 203
+    },
+    "t2": {
+      "curr": "$",
+      "currHidden": false,
+      "amount": "50.000",
+      "suffix": "OFF",
+      "size": 158,
+      "x": 1272,
+      "y": 203
+    },
+    "t3": {
+      "prefix": "Compra mín de",
+      "curr": "$",
+      "currHidden": false,
+      "amount": "500.000",
+      "size": 30,
+      "x": 1265,
+      "y": 282
+    },
+    "tope": {
+      "active": false,
+      "prefix": "y tope de",
+      "curr": "$",
+      "amount": "5.000"
+    },
+    "link": {
+      "category": "https://meli.la/1JFGjTM",
+      "customUrl": ""
+    },
+    "story": {
+      "st1Font": "Roboto",
+      "st1Size": 160,
+      "st1Y": 860,
+      "blockFont": "Roboto",
+      "blockX": 540,
+      "blockY": 960,
+      "gap": 78,
+      "st2Size": 77,
+      "st3Size": 44,
+      "showMinPurchase": false,
+      "cropY": 621
+    },
+    "formatted": {
+      "rawCode": "PLAYAYAHORRO",
+      "discountText": "$50.000 OFF",
+      "minPurchaseText": "Compra mín de $ 500.000"
+    }
+  },
+  {
     "id": "1798200031361-axhuj7",
     "savedAt": 1798200031361,
     "platform": "ml",
@@ -1708,65 +1767,6 @@
       "rawCode": "RODOLFO25K",
       "discountText": "$25.000 OFF",
       "minPurchaseText": "Compra mín de $ 250.000"
-    }
-  },
-  {
-    "id": "1797476396499-4ak05s",
-    "savedAt": 1797476396499,
-    "platform": "ml",
-    "priceMode": "manual",
-    "customPercent": 10,
-    "t1": {
-      "text": "GUIRNALDA",
-      "size": 158,
-      "x": 482,
-      "y": 203
-    },
-    "t2": {
-      "curr": "$",
-      "currHidden": false,
-      "amount": "15.000",
-      "suffix": "OFF",
-      "size": 158,
-      "x": 1272,
-      "y": 203
-    },
-    "t3": {
-      "prefix": "Compra mín de",
-      "curr": "$",
-      "currHidden": false,
-      "amount": "125.000",
-      "size": 30,
-      "x": 1265,
-      "y": 282
-    },
-    "tope": {
-      "active": false,
-      "prefix": "y tope de",
-      "curr": "$",
-      "amount": "5.000"
-    },
-    "link": {
-      "category": "https://meli.la/1JFGjTM",
-      "customUrl": ""
-    },
-    "story": {
-      "st1Font": "Roboto",
-      "st1Size": 160,
-      "st1Y": 860,
-      "blockFont": "Roboto",
-      "blockX": 540,
-      "blockY": 960,
-      "gap": 78,
-      "st2Size": 77,
-      "st3Size": 44,
-      "showMinPurchase": false,
-      "cropY": 621
-    },
-    "formatted": {
-      "rawCode": "GUIRNALDA",
-      "discountText": "$15.000 OFF",
-      "minPurchaseText": "Compra mín de $ 125.000"
     }
   }
 ]
