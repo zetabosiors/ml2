@@ -1,5 +1,64 @@
 [
   {
+    "id": "1798892061036-tvpyvt",
+    "savedAt": 1798892061036,
+    "platform": "ml",
+    "priceMode": "manual",
+    "customPercent": 10,
+    "t1": {
+      "text": "VERANO10K",
+      "size": 158,
+      "x": 482,
+      "y": 203
+    },
+    "t2": {
+      "curr": "$",
+      "currHidden": false,
+      "amount": "10.000",
+      "suffix": "OFF",
+      "size": 158,
+      "x": 1272,
+      "y": 203
+    },
+    "t3": {
+      "prefix": "Compra mín de",
+      "curr": "$",
+      "currHidden": false,
+      "amount": "80.000",
+      "size": 30,
+      "x": 1265,
+      "y": 282
+    },
+    "tope": {
+      "active": false,
+      "prefix": "y tope de",
+      "curr": "$",
+      "amount": "5.000"
+    },
+    "link": {
+      "category": "https://meli.la/1JFGjTM",
+      "customUrl": ""
+    },
+    "story": {
+      "st1Font": "Roboto",
+      "st1Size": 160,
+      "st1Y": 860,
+      "blockFont": "Roboto",
+      "blockX": 540,
+      "blockY": 960,
+      "gap": 78,
+      "st2Size": 77,
+      "st3Size": 44,
+      "showMinPurchase": false,
+      "cropY": 621
+    },
+    "formatted": {
+      "rawCode": "VERANO10K",
+      "discountText": "$10.000 OFF",
+      "minPurchaseText": "Compra mín de $ 80.000"
+    }
+  },
+  {
     "id": "1798807593938-fxuz43",
     "savedAt": 1798807593938,
     "platform": "ml",
@@ -1708,65 +1767,6 @@
       "rawCode": "RENOS80K",
       "discountText": "$80.000 OFF",
       "minPurchaseText": "Compra mín de $ 800.000"
-    }
-  },
-  {
-    "id": "1797768710026-v15dq2",
-    "savedAt": 1797768710026,
-    "platform": "ml",
-    "priceMode": "auto",
-    "customPercent": 10,
-    "t1": {
-      "text": "MAGIANAVIDAD50K",
-      "size": 140,
-      "x": 482,
-      "y": 203
-    },
-    "t2": {
-      "curr": "$",
-      "currHidden": false,
-      "amount": "50.000",
-      "suffix": "OFF",
-      "size": 158,
-      "x": 1272,
-      "y": 203
-    },
-    "t3": {
-      "prefix": "Compra mín de",
-      "curr": "$",
-      "currHidden": false,
-      "amount": "500.000",
-      "size": 30,
-      "x": 1265,
-      "y": 282
-    },
-    "tope": {
-      "active": false,
-      "prefix": "y tope de",
-      "curr": "$",
-      "amount": "5.000"
-    },
-    "link": {
-      "category": "https://meli.la/1JFGjTM",
-      "customUrl": ""
-    },
-    "story": {
-      "st1Font": "Roboto",
-      "st1Size": 160,
-      "st1Y": 860,
-      "blockFont": "Roboto",
-      "blockX": 540,
-      "blockY": 960,
-      "gap": 78,
-      "st2Size": 77,
-      "st3Size": 44,
-      "showMinPurchase": false,
-      "cropY": 621
-    },
-    "formatted": {
-      "rawCode": "MAGIANAVIDAD50K",
-      "discountText": "$50.000 OFF",
-      "minPurchaseText": "Compra mín de $ 500.000"
     }
   }
 ]
